@@ -57,26 +57,27 @@ def main():
         return unit_index[key]
 
     qs, problems = [], []
-    for sub in SUBJECTS:
-        path = os.path.join(BANK, sub["file"])
+
+    def add_file(path, subj_key, tag=""):
         data = json.load(open(path, encoding="utf-8"))
         assert data["format"] == "wrong-notebook-question-bank" and data["version"] == 1
+        n = 0
         for q in data["questions"]:
             parsed = parse_source(q.get("source"))
             if not parsed:
-                problems.append(("source无法解析", sub["k"], q["id"], q.get("source")))
+                problems.append(("source无法解析" + tag, subj_key, q["id"], q.get("source")))
                 continue
             g, sem, no, name = parsed
-            ui = unit_id(sub["k"], g, sem, no, name)
+            ui = unit_id(subj_key, g, sem, no, name)
             units[ui]["c"] += 1
             opts = q.get("options") or {}
             letters = sorted(opts)
             if len(letters) != 4 or letters != ["A", "B", "C", "D"]:
-                problems.append(("选项异常", sub["k"], q["id"], letters))
+                problems.append(("选项异常" + tag, subj_key, q["id"], letters))
                 continue
             ans = (q.get("answer") or "").strip()
             if ans not in letters:
-                problems.append(("答案异常", sub["k"], q["id"], ans))
+                problems.append(("答案异常" + tag, subj_key, q["id"], ans))
                 continue
             item = {
                 "i": q["id"],
@@ -91,12 +92,29 @@ def main():
             if q.get("figureSvg"):
                 item["f"] = q["figureSvg"]
             qs.append(item)
+            n += 1
+        return n
+
+    for sub in SUBJECTS:
+        add_file(os.path.join(BANK, sub["file"]), sub["k"])
+
+    # 外部真题（会考/中考），已由 tools/import_extra.py 整理成同一格式
+    EXTRA = [("geo", "扩展题库-地理-会考真题.json"), ("his", "扩展题库-历史-真题.json")]
+    extra_n = {}
+    for key, name in EXTRA:
+        p = os.path.join(BANK, name)
+        if os.path.exists(p):
+            extra_n[key] = add_file(p, key, "（真题）")
 
     # 册次只有上/下；单元按 学科 -> 年级 -> 学期 -> 单元号 排序
     order = {s["k"]: i for i, s in enumerate(SUBJECTS)}
-    units.sort(key=lambda u: (order[u["s"]], u["g"], SEM_ORDER.get(u["h"], 9), u["no"]))
-    remap = {old: new for new, old in enumerate(sorted(range(len(units)), key=lambda i: (order[units[i]["s"]], units[i]["g"], SEM_ORDER.get(units[i]["h"], 9), units[i]["no"])))}
-    units = [units[remap[i]] for i in range(len(units))]
+
+    def ukey(u):
+        return (order[u["s"]], u["g"], SEM_ORDER.get(u["h"], 9), u["no"])
+
+    pairs = sorted(enumerate(units), key=lambda t: ukey(t[1]))
+    remap = {old: new for new, (old, _) in enumerate(pairs)}
+    units = [u for _, u in pairs]
     for q in qs:
         q["u"] = remap[q["u"]]
 
@@ -125,7 +143,7 @@ def main():
         "units": units,
         "qs": qs,
         "tpl": tpl,
-        "credit": "题库数据：margrop/wrong-notebook 共享题库（上游 cn-math-taxonomy，CC-BY-NC-4.0）；答题模板：万唯《答题模板·速记活用》OCR 整理，仅供个人学习。",
+        "credit": "题库数据：margrop/wrong-notebook 共享题库（上游 cn-math-taxonomy，CC-BY-NC-4.0）；真题补充：jimmyhk0918-design 地理会考卷、zwbyln 中考真题汇编；答题模板：万唯《答题模板·速记活用》OCR 整理，仅供个人学习。",
     }
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

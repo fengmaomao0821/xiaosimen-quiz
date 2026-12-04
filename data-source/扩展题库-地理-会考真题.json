@@ -1,0 +1,3115 @@
+{
+ "format": "wrong-notebook-question-bank",
+ "version": 1,
+ "subject": "geography",
+ "credit": "来源 jimmyhk0918-design/geography-question-bank（海南/海口 会考真题与模拟卷整理），仅供个人学习使用。",
+ "count": 130,
+ "questions": [
+  {
+   "id": "xgeo_hainan_01",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "在晴朗的早晨或傍晚，我们可以看到朝霞或晚霞，这是太阳光照射在云层上形成的。读太阳光照示意图，完成下面小题。\n我们看到的朝霞或晚霞，与这种自然现象有关的是（ ）",
+   "options": {
+    "A": "地球自转",
+    "B": "地球公转",
+    "C": "月球自转",
+    "D": "月球公转"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球的运动"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_01_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_02",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "在晴朗的早晨或傍晚，我们可以看到朝霞或晚霞，这是太阳光照射在云层上形成的。读太阳光照示意图，完成下面小题。\n此时，图中可能出现朝霞的位置是（ ）",
+   "options": {
+    "A": "甲",
+    "B": "乙",
+    "C": "丙",
+    "D": "丁"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [],
+   "source": "七年级上册 第99单元 未分类",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_02_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.14
+  },
+  {
+   "id": "xgeo_hainan_03",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "2025年中国农历蛇年春晚，重庆、西藏拉萨、湖北武汉、江苏无锡四个分会场与北京主会场共同为全球观众呈现一台中华民族一家亲的文化盛会。读中国疆域示意图，完成下面小题。\n四个分会场所在城市对应的省级行政区简称，正确的是（ ）",
+   "options": {
+    "A": "重庆—川",
+    "B": "拉萨—青",
+    "C": "武汉—湘",
+    "D": "无锡—苏"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "青藏地区的自然特征与农业"
+   ],
+   "source": "八年级下册 第10单元 青藏地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_03_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_04",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "2025年中国农历蛇年春晚，重庆、西藏拉萨、湖北武汉、江苏无锡四个分会场与北京主会场共同为全球观众呈现一台中华民族一家亲的文化盛会。读中国疆域示意图，完成下面小题。\n中国的钓鱼岛、黄岩岛分别位于（ ）",
+   "options": {
+    "A": "渤海、黄海",
+    "B": "东海、南海",
+    "C": "黄海、东海",
+    "D": "黄海、南海"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "台湾省"
+   ],
+   "source": "八年级下册 第8单元 南方地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_04_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_05",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "气象观测表明，全球气候确实有变暖的趋势，近百年来全球平均气温上升了0.4—0.8℃。读所示漫画，完成下面小题。\n全球气候变暖造成的影响有（ ）",
+   "options": {
+    "A": "极地冰川扩大",
+    "B": "陆地面积增多",
+    "C": "沿海滩涂增大",
+    "D": "海平面上升"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "极地地区"
+   ],
+   "source": "七年级下册 第11单元 极地地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_05_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_06",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "气象观测表明，全球气候确实有变暖的趋势，近百年来全球平均气温上升了0.4—0.8℃。读所示漫画，完成下面小题。\n面对漫画反映的环境问题，我们在日常生活中正确的做法是（ ）",
+   "options": {
+    "A": "垃圾混装投放",
+    "B": "增加碳的排放",
+    "C": "节约用电用水",
+    "D": "使用一次性餐具"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "自然灾害与防灾减灾"
+   ],
+   "source": "八年级上册 第5单元 建设美丽中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_06_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.48
+  },
+  {
+   "id": "xgeo_hainan_07",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "孔子学院（课堂）在世界各地传播中华优秀传统文化。读世界部分孔子学院（课堂）分布示意图，完成下面小题。\n图中孔子学院（课堂）的分布，叙述正确的是（ ）",
+   "options": {
+    "A": "大洋洲多于非洲",
+    "B": "欧洲多于北美洲",
+    "C": "南半球多于北半球",
+    "D": "北美洲少于南美洲"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "撒哈拉以南非洲"
+   ],
+   "source": "七年级下册 第9单元 东半球其他的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_07_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_08",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "孔子学院（课堂）在世界各地传播中华优秀传统文化。读世界部分孔子学院（课堂）分布示意图，完成下面小题。\n建立孔子学院（课堂）可以（ ）",
+   "options": {
+    "A": "促进中外文化交流",
+    "B": "改变区域人口分布",
+    "C": "促进世界人口增长",
+    "D": "改善交通设施建设"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "人口"
+   ],
+   "source": "八年级上册 第1单元 从世界看中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_08_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_09",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "人类对地球形状的认识是一个漫长的探索历程。确证地球是一个球体的是（ ）",
+   "options": {
+    "A": "古人认为天圆地方",
+    "B": "地球卫星照片",
+    "C": "太阳、月亮的形状",
+    "D": "郑和下西洋"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "河流与湖泊"
+   ],
+   "source": "八年级上册 第2单元 中国的自然环境",
+   "figureSvg": null,
+   "_score": 0.17
+  },
+  {
+   "id": "xgeo_hainan_10",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "拉丁美洲国家积极响应共建“一带一路”倡议，其与中国的合作属于（ ）",
+   "options": {
+    "A": "南北合作",
+    "B": "南北对话",
+    "C": "南南合作",
+    "D": "南南对话"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "奋进中的中国"
+   ],
+   "source": "八年级下册 第11单元 奋进中的中国",
+   "figureSvg": null,
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_11",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读表《中国人口统计表》，完成下面小题。\n据表，下列选项正确的是（ ）",
+   "options": {
+    "A": "2021年年末人口总数最少",
+    "B": "2022年出生人口总数最多",
+    "C": "2023年人口出生率最高",
+    "D": "2024年65岁及以上人口占比最高"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "人口与人种"
+   ],
+   "source": "七年级上册 第5单元 居民与文化",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_11_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.19
+  },
+  {
+   "id": "xgeo_hainan_12",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读表《中国人口统计表》，完成下面小题。\n为应对表中人口变化，我国采取的措施有（ ）\n①不断调整生育政策 ②大量接收外来移民 ③进一步完善养老保障体系 ④改变人口分布格局",
+   "options": {
+    "A": "①②",
+    "B": "①③",
+    "C": "②③",
+    "D": "③④"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "人口"
+   ],
+   "source": "八年级上册 第1单元 从世界看中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_12_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_13",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "七大洲中，关于亚洲描述正确的是（ ）",
+   "options": {
+    "A": "面积最大",
+    "B": "气候类型单一",
+    "C": "地势起伏小",
+    "D": "江河水量小"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "大洲和大洋"
+   ],
+   "source": "七年级上册 第3单元 陆地和海洋",
+   "figureSvg": null,
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_14",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "粤港澳大湾区建设，使香港、澳门特别行政区进一步与祖国内地融合发展。对此表述正确的是（ ）\n①港澳为内地提供矿产资源 ②促进港澳多元经济发展 ③促进澳门自由贸易港建设 ④内地向港澳提供广阔市场",
+   "options": {
+    "A": "①②",
+    "B": "②④",
+    "C": "①③",
+    "D": "③④"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "香港和澳门"
+   ],
+   "source": "八年级下册 第8单元 南方地区",
+   "figureSvg": null,
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_15",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "机器人是高新技术产业发展的重要产品，被广泛应用于我国经济建设和人们日常生活。读国家级高新技术产业开发区所在地分布示意图，完成下面小题。\n我国四大工业基地中，国家级高新技术产业开发区分布数量最多的是（ ）",
+   "options": {
+    "A": "辽中南工业基地",
+    "B": "京津唐工业基地",
+    "C": "长江三角洲工业基地",
+    "D": "珠江三角洲工业基地"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "长江三角洲地区"
+   ],
+   "source": "八年级下册 第8单元 南方地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_15_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_16",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "机器人是高新技术产业发展的重要产品，被广泛应用于我国经济建设和人们日常生活。读国家级高新技术产业开发区所在地分布示意图，完成下面小题。\n机器人被广泛应用，主要得益于我国（ ）",
+   "options": {
+    "A": "科学技术迅速发展",
+    "B": "交通运输迅速发展",
+    "C": "人口数量不断增多",
+    "D": "地域之间环境差异大"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "交通运输"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_16_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_17",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "台风主要源自热带洋面，多发于夏秋季节。2024年超强台风“摩羯”给海南带来严重灾害，警示人们须提高防灾意识。完成下面小题。\n台风致灾的主要因素有（ ）\n①狂风 ②低温 ③暴雨 ④干旱",
+   "options": {
+    "A": "①②",
+    "B": "②③",
+    "C": "③④",
+    "D": "①③"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "自然灾害与防灾减灾"
+   ],
+   "source": "八年级上册 第5单元 建设美丽中国",
+   "figureSvg": null,
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_18",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "台风主要源自热带洋面，多发于夏秋季节。2024年超强台风“摩羯”给海南带来严重灾害，警示人们须提高防灾意识。完成下面小题。\n台风来临时，下列做法正确的是（ ）",
+   "options": {
+    "A": "前往安全场所避险",
+    "B": "在广告牌下面躲雨",
+    "C": "在海边观海景",
+    "D": "在地势低洼处避风"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "自然灾害与防灾减灾"
+   ],
+   "source": "八年级上册 第5单元 建设美丽中国",
+   "figureSvg": null,
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_19",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "为促进水资源再利用，某中学地理学习小组开展“浑浊水净化科学实验”探究。完成该实验，以下探究环节顺序正确的是（ ）\n①准备盛水器皿、过滤网等 ②规划方案、设计流程 ③展示交流水资源再利用的做法 ④操作实验，记录结果",
+   "options": {
+    "A": "①→②→③→④",
+    "B": "②→③→①→④",
+    "C": "②→①→④→③",
+    "D": "①→④→②→③"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "水资源"
+   ],
+   "source": "八年级上册 第3单元 中国的自然资源",
+   "figureSvg": null,
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_20",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "根据浑浊水净化后可再利用的实验结果，提醒我们应该（ ）",
+   "options": {
+    "A": "提倡一水多用",
+    "B": "把垃圾倒入河里",
+    "C": "多用化学洗涤剂",
+    "D": "浑浊水直接排放"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [],
+   "source": "八年级上册 第99单元 未分类",
+   "figureSvg": null,
+   "_score": 0.15
+  },
+  {
+   "id": "xgeo_hainan_21",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "“高原夏菜”是指夏季在气候冷凉的地区生长的蔬菜。甘肃依托当地优势在夏季种植蔬菜，这些新鲜的“高原夏菜”48小时内就能运达长江三角洲地区，完成下面小题。\n与长江三角洲地区相比，甘肃发展“高原夏菜”的突出优势是（ ）",
+   "options": {
+    "A": "降水丰沛",
+    "B": "昼夜温差大",
+    "C": "热量充足",
+    "D": "地形崎岖"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "长江三角洲地区"
+   ],
+   "source": "八年级下册 第8单元 南方地区",
+   "figureSvg": null,
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_22",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "“高原夏菜”是指夏季在气候冷凉的地区生长的蔬菜。甘肃依托当地优势在夏季种植蔬菜，这些新鲜的“高原夏菜”48小时内就能运达长江三角洲地区，完成下面小题。\n新鲜的“高原夏菜”能快速从甘肃运达长江三角洲地区，主要得益于（ ）\n①高速公路网络发达 ②距离消费市场近 ③冷藏保鲜技术发展 ④水路交通便利",
+   "options": {
+    "A": "①②",
+    "B": "③④",
+    "C": "①③",
+    "D": "②④"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "长江三角洲地区"
+   ],
+   "source": "八年级下册 第8单元 南方地区",
+   "figureSvg": null,
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_23",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读海南岛主要河流分布示意图，完成下面小题。\n海南岛最长的河流是（ ）",
+   "options": {
+    "A": "昌化江",
+    "B": "万泉河",
+    "C": "陵水河",
+    "D": "南渡江"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "河流与湖泊"
+   ],
+   "source": "八年级上册 第2单元 中国的自然环境",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_23_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.87
+  },
+  {
+   "id": "xgeo_hainan_24",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读海南岛主要河流分布示意图，完成下面小题。\n根据河流流向推测，海南岛的地势特征是（ ）",
+   "options": {
+    "A": "东高西低",
+    "B": "北高南低",
+    "C": "中高周低",
+    "D": "中低周高"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "亚洲的自然环境"
+   ],
+   "source": "七年级下册 第7单元 我们生活的大洲——亚洲",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_24_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.56
+  },
+  {
+   "id": "xgeo_hainan_25",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "为实现我国耕海牧渔可持续发展，下列做法正确的是（ ）",
+   "options": {
+    "A": "投放人工鱼礁，建设海洋牧场",
+    "B": "减少红树林，扩大养殖面积",
+    "C": "减少珊瑚礁，扩大牧渔范围",
+    "D": "加大捕捞强度，增加渔获量"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "环境保护与发展"
+   ],
+   "source": "八年级上册 第5单元 建设美丽中国",
+   "figureSvg": null,
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_26",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "古诗“黄梅时节家家雨，青草池塘处处蛙”，描述的是我国江淮地区梅雨时节经常出现的景象。完成下面小题。\n“黄梅时节家家雨”常出现的季节是（ ）",
+   "options": {
+    "A": "春季",
+    "B": "夏季",
+    "C": "秋季",
+    "D": "冬季"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "极地地区"
+   ],
+   "source": "七年级下册 第11单元 极地地区",
+   "figureSvg": null,
+   "_score": 0.3
+  },
+  {
+   "id": "xgeo_hainan_27",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "古诗“黄梅时节家家雨，青草池塘处处蛙”，描述的是我国江淮地区梅雨时节经常出现的景象。完成下面小题。\n图中符合诗句描述地区的传统民居是（ ）",
+   "options": {
+    "A": "甲",
+    "B": "乙",
+    "C": "丙",
+    "D": "丁"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "黄土高原"
+   ],
+   "source": "八年级下册 第7单元 北方地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_27_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.42
+  },
+  {
+   "id": "xgeo_hainan_28",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读美国、巴西示意图，完成下面小题。\n两国共同的自然环境特征是（ ）",
+   "options": {
+    "A": "河流流向相同",
+    "B": "濒临大西洋",
+    "C": "地势北高南低",
+    "D": "位于北半球"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球与地球仪"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_28_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_29",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读美国、巴西示意图，完成下面小题。\n与美国东北部相比，巴西东北部（ ）",
+   "options": {
+    "A": "城市集中",
+    "B": "工业发达",
+    "C": "交通便利",
+    "D": "人口稀少"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "美国"
+   ],
+   "source": "七年级下册 第10单元 西半球的国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_29_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_30",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "黄河流域生态保护和高质量发展坚持生态优先、绿色发展。读黄河流域示意图，完成下面小题。\n关于黄河干流叙述正确的是（ ）",
+   "options": {
+    "A": "甲处水量最大",
+    "B": "乙处流速较慢",
+    "C": "丙处易发生凌汛",
+    "D": "丁处形成地上河"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "河流与湖泊"
+   ],
+   "source": "八年级上册 第2单元 中国的自然环境",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_30_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_31",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "黄河流域生态保护和高质量发展坚持生态优先、绿色发展。读黄河流域示意图，完成下面小题。\n黄河流经的黄土高原曾水土流失严重，经过近几十年综合治理，黄土高原变绿了，黄河水变清了。下列治理措施有效的是（ ）\n①退耕还林还草 ②修挡土坝保水土 ③增加放牧数量 ④陡坡地扩耕地",
+   "options": {
+    "A": "①②",
+    "B": "②③",
+    "C": "③④",
+    "D": "①③"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "黄土高原"
+   ],
+   "source": "八年级下册 第7单元 北方地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_31_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_32",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "2025年5月28日，“雪龙2”号极地考察破冰船抵达海南海口，标志着中国第41次南极考察队顺利完成全部考察任务。读北极、南极地区示意图，完成下面小题。\n两极地区科学考察的共性是（ ）",
+   "options": {
+    "A": "最佳时间在1—2月",
+    "B": "科考站都建在极圈内",
+    "C": "考察企鹅生活环境",
+    "D": "研究全球气候变化"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "极地地区"
+   ],
+   "source": "七年级下册 第11单元 极地地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_32_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_33",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "2025年5月28日，“雪龙2”号极地考察破冰船抵达海南海口，标志着中国第41次南极考察队顺利完成全部考察任务。读北极、南极地区示意图，完成下面小题。\n秦岭站位于黄河站的（ ）",
+   "options": {
+    "A": "东南方",
+    "B": "正南方",
+    "C": "西南方",
+    "D": "西北方"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "中国的地理差异"
+   ],
+   "source": "八年级下册 第6单元 中国的地理差异",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_33_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_34",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读某大陆甲、乙两地气候资料图，完成下面小题。\n影响甲、乙两地降水差异的主要因素是（ ）",
+   "options": {
+    "A": "地形地势",
+    "B": "纬度位置",
+    "C": "季风差异",
+    "D": "海陆位置"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球与地球仪"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_34_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_hainan_35",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读某大陆甲、乙两地气候资料图，完成下面小题。\n甲、乙两地相比，下列表述正确的是（ ）",
+   "options": {
+    "A": "甲地雨季比乙地明显",
+    "B": "甲地降水季节变化比乙地大",
+    "C": "乙地气温年较差比甲地小",
+    "D": "乙地降水集中程度比甲地高"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "气温的变化与分布"
+   ],
+   "source": "七年级上册 第4单元 天气与气候",
+   "figureSvg": "<img src=\"img/geo/xgeo_hainan_35_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_01",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "1992年中国载人航天工程正式立项实施，2022年中国空间站全面建成，中国载人航天用30年跨越了发达国家半个世纪的发展历程。读图1“太阳系八大行星示意图”，据此完成1-2题。\n中国空间站",
+   "options": {
+    "A": "位于太阳系的中心",
+    "B": "位于金星与水星之间",
+    "C": "存在昼夜交替现象",
+    "D": "围绕太阳进行公转"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球的宇宙环境"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_01_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_02",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图1“太阳系八大行星示意图”，据此完成1-2题。\n建设中国空间站对人类太空探索和发展的主要意义是",
+   "options": {
+    "A": "推动航天技术的发展",
+    "B": "为满足人类的好奇心",
+    "C": "拓展人类生存的空间",
+    "D": "展示我国的航天实力"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球的宇宙环境"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_02_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_03",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "“尼莫点”（49°S，123°W）孤立于陆域、船舶航线等之外，海水相对静止，鲜有生命，是“航天器墓园”理想地。读图2“尼莫点位置示意图”。\n尼莫点位于图中",
+   "options": {
+    "A": "甲",
+    "B": "乙",
+    "C": "丙",
+    "D": "丁"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [],
+   "source": "七年级上册 第99单元 未分类",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_03_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.12
+  },
+  {
+   "id": "xgeo_wanwei_04",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "意大利那不勒斯位于一个巨大的、活跃的火山区域，其海岸有三根石柱，在不同的年代上升或下降。读图3“三根石柱变迁示意图”，据此完成4-5题。\n意大利那不勒斯海岸三根石柱从公元79年到1955年的升降变化为",
+   "options": {
+    "A": "上升—下降—上升",
+    "B": "下降—上升—上升",
+    "C": "下降—上升—下降",
+    "D": "上升—下降—下降"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "欧洲西部"
+   ],
+   "source": "七年级下册 第9单元 东半球其他的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_04_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_05",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图3“三根石柱变迁示意图”，据此完成4-5题。\n与意大利那不勒斯海岸三根石柱在不同年代升降原理相同的是",
+   "options": {
+    "A": "喜马拉雅山脉在不断升高",
+    "B": "荷兰围海造陆",
+    "C": "马尔代夫沿海低地被淹没",
+    "D": "黄河三角洲在不断“生长”"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "欧洲西部"
+   ],
+   "source": "七年级下册 第9单元 东半球其他的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_05_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_06",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "位于我国新疆维吾尔自治区巴音布鲁克草原的开都河蜿蜒曲折，在丰水期的傍晚，落日倒映在水面上，会呈现出“九个太阳”的奇观。读图4“某游客在该地拍摄到的落日奇观”，据此完成6-7题。\n图中落日奇观的拍摄时间最可能是",
+   "options": {
+    "A": "1月",
+    "B": "4月",
+    "C": "7月",
+    "D": "10月"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [],
+   "source": "七年级上册 第99单元 未分类",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_06_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.14
+  },
+  {
+   "id": "xgeo_wanwei_07",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图4“某游客在该地拍摄到的落日奇观”，据此完成6-7题。\n此时，巴音布鲁克草原",
+   "options": {
+    "A": "昼长夜短",
+    "B": "昼夜等长",
+    "C": "昼短夜长",
+    "D": "出现极昼"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球的运动"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_07_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_08",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "西亚石油具有储量大、油质好、自喷能力强等特点，但石油工业还比较落后，以出口未经炼加工的原油为主。读图5“西亚主要产油国分布图”，据此完成8-9题。\n西亚石油的特点是：①油质一般；②外运便利；③开采困难；④储量较大。",
+   "options": {
+    "A": "①③",
+    "B": "①④",
+    "C": "②③",
+    "D": "②④"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "西亚"
+   ],
+   "source": "七年级下册 第9单元 东半球其他的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_08_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_09",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图5“西亚主要产油国分布图”，据此完成8-9题。\n西亚石油产业未来应选择的发展方向是",
+   "options": {
+    "A": "加大开采与出口量",
+    "B": "降低价格拓展市场",
+    "C": "深加工提高附加值",
+    "D": "提高价格确保利润"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "西亚"
+   ],
+   "source": "七年级下册 第9单元 东半球其他的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_09_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_10",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "温泉一般分布在地壳不稳定、构造运动强烈的地区，是从地下自然涌出的热水，其中富含多种矿物质。日本的温泉数量众多，各具特色。读图6“日本部分名温泉分布示意图”，据此完成10-11题。\n从接近客源地角度推测图中接待顾客最多的温泉是",
+   "options": {
+    "A": "草津温泉",
+    "B": "道后温泉",
+    "C": "登别温泉",
+    "D": "箱根温泉"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "人口与人种"
+   ],
+   "source": "七年级上册 第5单元 居民与文化",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_10_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.26
+  },
+  {
+   "id": "xgeo_wanwei_11",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图6“日本部分名温泉分布示意图”，据此完成10-11题。\n日本温泉众多，与此联系紧密的是",
+   "options": {
+    "A": "火山众多",
+    "B": "赏樱盛行",
+    "C": "降水丰富",
+    "D": "工业发达"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "日本"
+   ],
+   "source": "七年级下册 第8单元 我们邻近的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_11_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_12",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "东南亚是国际经贸往来的重要枢纽，战略地位十分重要。2025年4月14日至18日，国家主席习近平应邀对越南、马来西亚、柬埔寨三国进行国事访问，访问期间分别与越南签署合作文件、与柬埔寨制定“鱼米走廊”等合作规划、与马来西亚商定新质生产力合作高地的打造。读图7“东南亚位置和范围”，据此完成12-14题。\n东南亚国家中属于内陆国的是",
+   "options": {
+    "A": "泰国",
+    "B": "柬埔寨",
+    "C": "缅甸",
+    "D": "老挝"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "东南亚"
+   ],
+   "source": "七年级下册 第8单元 我们邻近的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_12_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_13",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图7“东南亚位置和范围”，据此完成12-14题。\n东南亚重要的战略地位体现在",
+   "options": {
+    "A": "扼守地中海出口贸易“咽喉”",
+    "B": "印度洋和太平洋的“十字路口”",
+    "C": "联系南、北美洲的海上通道",
+    "D": "太平洋和大西洋的海上枢纽"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "东南亚"
+   ],
+   "source": "七年级下册 第8单元 我们邻近的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_13_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_14",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图7“东南亚位置和范围”，据此完成12-14题。\n“鱼米走廊”合作规划依托的自然条件是",
+   "options": {
+    "A": "气候高温多雨",
+    "B": "地势起伏较大",
+    "C": "种植历史悠久",
+    "D": "劳动力资源丰富"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "降水的变化与分布"
+   ],
+   "source": "七年级上册 第4单元 天气与气候",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_14_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_15",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "随着我国不断扩大对外开放，中埃农产品贸易发展十分迅速。中国是埃及鲜橙出口的十大目的地国之一。读图8“埃及鲜橙分布示意图”，据此完成15-16题。\n埃及鲜橙发展的优势自然条件是",
+   "options": {
+    "A": "气候适宜，雨热同期",
+    "B": "靠近河流，水源充足",
+    "C": "航运发达，交通便利",
+    "D": "距离消费市场近"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "交通运输"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_15_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_16",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图8“埃及鲜橙分布示意图”，据此完成15-16题。\n中埃农产品贸易的迅速发展说明",
+   "options": {
+    "A": "中国是第一大经济体",
+    "B": "中埃两国发展差距缩小",
+    "C": "埃及是唯一的受益方",
+    "D": "南南合作促进经济发展"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "发展与合作"
+   ],
+   "source": "七年级上册 第6单元 发展与合作",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_16_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_17",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "翁丁村位于云南省西南部的沧源佤族自治县，四周有连绵的大山相围，森林茂密，是中国佤族历史文化和传统建筑保留最完整的原生态村落。读图9“翁丁村民居景观图”，据此完成17-19题。\n翁丁老寨",
+   "options": {
+    "A": "属于乡村聚落",
+    "B": "属于城市聚落",
+    "C": "建筑高楼林立",
+    "D": "商业活动发达"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "城镇与乡村"
+   ],
+   "source": "七年级上册 第5单元 居民与文化",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_17_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_18",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图9“翁丁村民居景观图”，据此完成17-19题。\n翁丁村传统民居体现了当地",
+   "options": {
+    "A": "气候湿热，茅草屋通风散热",
+    "B": "地形平坦，茅草屋团块状分布",
+    "C": "风沙频发，茅草屋低矮无窗",
+    "D": "技术先进，茅草屋经久耐用"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [],
+   "source": "七年级上册 第99单元 未分类",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_18_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.11
+  },
+  {
+   "id": "xgeo_wanwei_19",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图9“翁丁村民居景观图”，据此完成17-19题。\n落实乡村振兴战略，合理开发保护该村落的措施是",
+   "options": {
+    "A": "村落易地搬迁，保护生态环境",
+    "B": "大力仿造扩建，打造集群效益",
+    "C": "重新设计规划，统一空间布局",
+    "D": "挖掘文化价值，发展特色旅游"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "环境保护与发展"
+   ],
+   "source": "八年级上册 第5单元 建设美丽中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_19_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_20",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "法国是很多人都向往的旅游目的地，每年会有很多游客慕名前往。读图10“法国旅游景点分布示意图”，据此完成20-21题。\n法国的旅游资源",
+   "options": {
+    "A": "均沿河流分布",
+    "B": "全部为人文景观",
+    "C": "全部为自然景观",
+    "D": "有浓郁的艺术气息"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "欧洲西部"
+   ],
+   "source": "七年级下册 第9单元 东半球其他的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_20_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_21",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图10“法国旅游景点分布示意图”，据此完成20-21题。\n法国旅游业全球领先的原因包括：①人口密度小；②消费水平低；③旅游资源丰富；④交通便利。",
+   "options": {
+    "A": "①②",
+    "B": "②③",
+    "C": "②④",
+    "D": "③④"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "欧洲西部"
+   ],
+   "source": "七年级下册 第9单元 东半球其他的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_21_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_22",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "俄罗斯和巴西作为“金砖国家”的重要成员，两国因地理位置、资源禀赋和发展策略的不同，工业发展各具特色。读图11（a）“俄罗斯简图”和（b）“巴西简图”，据此完成22-24题。\n俄罗斯和巴西均",
+   "options": {
+    "A": "大部分地处热带",
+    "B": "属于南美洲国家",
+    "C": "位于西半球、北半球",
+    "D": "是海陆兼备的国家"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "俄罗斯"
+   ],
+   "source": "七年级下册 第8单元 我们邻近的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_22_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_23",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图11（a）“俄罗斯简图”和（b）“巴西简图”，据此完成22-24题。\n俄罗斯与巴西工业布局的相似之处是",
+   "options": {
+    "A": "临近海港分布",
+    "B": "沿着河流分布",
+    "C": "靠近矿产资源",
+    "D": "位于高原地区"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "俄罗斯"
+   ],
+   "source": "七年级下册 第8单元 我们邻近的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_23_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_24",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图11（a）“俄罗斯简图”和（b）“巴西简图”，据此完成22-24题。\n俄罗斯从巴西进口量较大的商品可能是",
+   "options": {
+    "A": "咖啡、可可",
+    "B": "钢铁、机械",
+    "C": "石油、机器人",
+    "D": "木材、纸浆"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "俄罗斯"
+   ],
+   "source": "七年级下册 第8单元 我们邻近的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_24_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_25",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "格陵兰冰盖是全球第二大冰盖，位于格陵兰冰盖东北部的史帕特冰川是其重要组成部分。近年来，史帕特冰川面积加速变化并发生断裂。读图12“史帕特冰川位置及史帕特冰川遥感影像示意图”，据此完成25-26题。\n造成格陵兰岛常年覆盖冰盖的主要因素是",
+   "options": {
+    "A": "植被分布",
+    "B": "纬度位置",
+    "C": "人类活动",
+    "D": "海陆位置"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球与地球仪"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_25_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_26",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图12“史帕特冰川位置及史帕特冰川遥感影像示意图”，据此完成25-26题。\n导致史帕特冰川面积变化的直接原因是",
+   "options": {
+    "A": "人类过度开采",
+    "B": "地壳运动剧烈",
+    "C": "全球气候变暖",
+    "D": "工业迅速发展"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "工业"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_26_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_27",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "美利奴细毛羊原产于澳大利亚，适应于干旱和半干旱的气候条件，忌潮湿。其羊毛品质优良，享誉世界。读图13“澳大利亚牧羊带及年降水量分布示意图”，据此完成27-28题。\n图中最适宜养殖美利奴细毛羊的是",
+   "options": {
+    "A": "①地",
+    "B": "②地",
+    "C": "③地",
+    "D": "④地"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "发展与合作"
+   ],
+   "source": "七年级上册 第6单元 发展与合作",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_27_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.19
+  },
+  {
+   "id": "xgeo_wanwei_28",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图13“澳大利亚牧羊带及年降水量分布示意图”，据此完成27-28题。\n澳大利亚发展美利奴细毛羊养殖的有利条件有：①气候冷湿；②降水丰富；③地形平坦；④草场广阔。",
+   "options": {
+    "A": "①②",
+    "B": "②③",
+    "C": "②④",
+    "D": "③④"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "澳大利亚"
+   ],
+   "source": "七年级下册 第9单元 东半球其他的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_28_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_29",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "中国和印度作为世界上人口最多的两个国家，其粮食生产状况对全球粮食安全具有重要影响。读图14“印度主要农作物分布图”、表1中印两国耕地面积、“2024年粮食总产量数据对比表”，据此完成29-31题。\n印度水稻主要分布在",
+   "options": {
+    "A": "山麓地带",
+    "B": "高原内部",
+    "C": "沿海平原",
+    "D": "丘陵坡地"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "印度"
+   ],
+   "source": "七年级下册 第8单元 我们邻近的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_29_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_30",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图14和表1，据此完成29-31题。\n印度耕地面积广的主要原因是",
+   "options": {
+    "A": "地形平坦广阔",
+    "B": "农业技术水平高",
+    "C": "河流湖泊众多",
+    "D": "农业历史悠久"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "印度"
+   ],
+   "source": "七年级下册 第8单元 我们邻近的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_30_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_31",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图14和表1，据此完成29-31题。\n印度耕地面积居亚洲之首，但粮食产量却远低于我国，其主要自然原因是",
+   "options": {
+    "A": "气候炎热，虫害较多",
+    "B": "纬度较高，热量不足",
+    "C": "降水稀少，沙漠广布",
+    "D": "降水不均，旱涝频发"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "印度"
+   ],
+   "source": "七年级下册 第8单元 我们邻近的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_31_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_32",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "2024年夏季，美国大部分地区遭遇持续酷热天气，高温导致持续干旱，给美国的玉米、棉花、大豆等农作物带来严重影响。读图15“美国本土农业带（区）分布图”，据此完成32-33题。\n①小麦区和②小麦区播种时间差异大，主要影响因素是",
+   "options": {
+    "A": "地形",
+    "B": "水源",
+    "C": "土壤",
+    "D": "热量"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "农业"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_32_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_33",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图15“美国本土农业带（区）分布图”，据此完成32-33题。\n本次旱情对美国本土乳畜区影响较小，原因是",
+   "options": {
+    "A": "五大湖提供充足水源",
+    "B": "人口稀疏，市场狭小",
+    "C": "森林密布，地下水丰富",
+    "D": "高原为主，降水丰富"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "美国"
+   ],
+   "source": "七年级下册 第10单元 西半球的国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_33_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_34",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "在“一带一路”倡议的指引下，中国企业接手了濒临破产的塞尔维亚斯梅代雷沃钢厂，并通过提供资金和技术支持、优化工厂软硬件、升级工厂福利待遇等手段，扭转了钢厂连续7年亏损的局面，成为塞尔维亚经济增长的“引擎”之一。读图16“斯梅代雷沃钢厂地理位置示意图”，据此完成34-35题。\n塞尔维亚钢铁产业发展主要得益于",
+   "options": {
+    "A": "充足的资金",
+    "B": "丰富的矿产",
+    "C": "先进的技术",
+    "D": "适宜的气候"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "矿产资源"
+   ],
+   "source": "八年级上册 第3单元 中国的自然资源",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_34_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_35",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图16“斯梅代雷沃钢厂地理位置示意图”，据此完成34-35题。\n中企协助斯梅代雷沃钢厂扭亏为盈的措施有：①提供资金和技术支持；②提高员工薪资水平；③更新老旧生产设备；④大量进口煤炭资源。",
+   "options": {
+    "A": "①②③",
+    "B": "①②④",
+    "C": "①③④",
+    "D": "②③④"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "矿产资源"
+   ],
+   "source": "八年级上册 第3单元 中国的自然资源",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_35_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_01",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "我国最东端的城市——“东极水乡”抚远日出喧嚣沸腾时，最西端的城市——“西极古城”喀什在夜晚寂静沉睡。读图1“抚远与喀什位置图及景观图”，据此完成1-2题。\n喀什以西是我国疆域最西端所在的",
+   "options": {
+    "A": "帕米尔高原",
+    "B": "曾母暗沙",
+    "C": "黑龙江",
+    "D": "乌苏里江"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "疆域"
+   ],
+   "source": "八年级上册 第1单元 从世界看中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_01_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_02",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图1“抚远与喀什位置图及景观图”，据此完成1-2题。\n抚远日出喧嚣沸腾时，喀什在夜晚寂静沉睡，这是因为我国",
+   "options": {
+    "A": "南北跨纬度广",
+    "B": "海岸线漫长",
+    "C": "东西跨经度广",
+    "D": "边境线漫长"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球与地球仪"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_02_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_03",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "鲁玛乔加船形屋是苏门答腊岛的传统民居，住宅下层是硬木搭建的支架作为家畜栏，中层是竹木拼接的生活区，上层是一个倒扣的船形屋顶，屋顶上面覆盖棕榈叶等纤维编织而成的草席。读图2“鲁玛乔加船形屋景观图和苏门答腊岛气候资料图”，据此完成3-4题。\n鲁玛乔加船形屋倒扣的船形屋顶便于",
+   "options": {
+    "A": "通风散热",
+    "B": "快速排水",
+    "C": "降低成本",
+    "D": "就地取材"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [],
+   "source": "七年级上册 第99单元 未分类",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_03_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.0
+  },
+  {
+   "id": "xgeo_wanwei_04",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图2“鲁玛乔加船形屋景观图和苏门答腊岛气候资料图”，据此完成3-4题。\n鲁玛乔加船形屋在结构上最接近我国的",
+   "options": {
+    "A": "云南竹楼",
+    "B": "陕西窑洞",
+    "C": "福建土楼",
+    "D": "西藏碉楼"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "北京"
+   ],
+   "source": "八年级下册 第7单元 北方地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_04_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.2
+  },
+  {
+   "id": "xgeo_wanwei_05",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读表1“2017-2024年我国人口变化情况”，据此完成5-6题。\n2017-2024年，我国人口最多的年份是",
+   "options": {
+    "A": "2017年",
+    "B": "2018年",
+    "C": "2021年",
+    "D": "2024年"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "人口"
+   ],
+   "source": "八年级上册 第1单元 从世界看中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_05_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_06",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读表1“2017-2024年我国人口变化情况”，据此完成5-6题。\n为缓解我国人口负增长带来的社会问题，应采取的有效措施是",
+   "options": {
+    "A": "调整完善生育政策",
+    "B": "大量接纳外国移民",
+    "C": "鼓励青年晚婚晚育",
+    "D": "发展劳动密集产业"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "人口"
+   ],
+   "source": "八年级上册 第1单元 从世界看中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_06_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_07",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "2025年1月24日，海南首例无人机配送离岛免税品完成，旅客提货时间从6小时缩短至3小时以内，优化了消费者的购物体验，据此完成7-8题。\n海南首例无人机配送离岛免税品的成功实施，主要得益于",
+   "options": {
+    "A": "市场广阔",
+    "B": "交通便利",
+    "C": "科技先进",
+    "D": "劳动力丰富"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "交通运输"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": null,
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_08",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "海南首例无人机配送离岛免税品完成，据此完成7-8题。\n海南首例无人机配送离岛免税品完成有利于",
+   "options": {
+    "A": "降低免税品的价格",
+    "B": "提高免税品配送效率",
+    "C": "增加消费者购物成本",
+    "D": "减少消费者购物选择"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [],
+   "source": "七年级下册 第99单元 未分类",
+   "figureSvg": null,
+   "_score": 0.12
+  },
+  {
+   "id": "xgeo_wanwei_09",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "北京某同学12月初在故宫游玩时拍摄到太和门前铜狮子及其影子照片（如图3），据此完成9-10题。\n太和门前铜狮子一天内影子长短和方向不同，产生这种现象的原因是",
+   "options": {
+    "A": "地球公转",
+    "B": "地球自转",
+    "C": "地球形状",
+    "D": "地球大小"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球的运动"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_09_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_10",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "据图3“太和门前铜狮子影子照片”，据此完成9-10题。\n12月初到冬至节气，正午时铜狮子的影子",
+   "options": {
+    "A": "逐渐变短",
+    "B": "一直不变",
+    "C": "逐渐变长",
+    "D": "冬至最短"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球的运动"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_10_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_11",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "据所学秦岭南北区域差异，完成第11题。\n关于秦岭南北两侧区域地理差异的描述，正确的是",
+   "options": {
+    "A": "山北河流奔腾，山南河冰未解",
+    "B": "山北黄牛下地，山南水牛下田",
+    "C": "山北稻花飘香，山南麦浪滚滚",
+    "D": "山北草木长青，山南树叶凋零"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "中国的地理差异"
+   ],
+   "source": "八年级下册 第6单元 中国的地理差异",
+   "figureSvg": null,
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_12",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "海南因海而生，向海而兴。陵水新村镇地处海南岛南岸，当地利用养殖渔排升级而改造成的民宿，推动渔业“往休闲渔业走”，促进当地经济发展，海南“靠海吃海”有了“新吃法”。读图4“海南省示意图”，据此完成12-13题。\n新村镇发展休闲渔业主要得益于",
+   "options": {
+    "A": "人才众多，科技力量雄厚",
+    "B": "地形平坦，渔业资源丰富",
+    "C": "地处热带，气候炎热干燥",
+    "D": "濒临南海，渔排规模较大"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "疆域"
+   ],
+   "source": "八年级上册 第1单元 从世界看中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_12_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_13",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图4“海南省示意图”，据此完成12-13题。\n海南“靠海吃海”的“新吃法”有",
+   "options": {
+    "A": "开发海洋资源，促进经济发展",
+    "B": "加大养殖力度，增加海产产量",
+    "C": "实施渔民转产，建设度假景区",
+    "D": "完善基础设施，扩大产品出口"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "海洋资源"
+   ],
+   "source": "八年级上册 第3单元 中国的自然资源",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_13_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_14",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "2025年3月，中国货轮“天恩”号满载新能源汽车穿越北冰洋，仅用28天完成上海到鹿特丹的航程，比传统苏伊士运河航道缩短40%。读图5“北极东北航道与苏伊士运河航道路线图”，据此完成14-15题。\n此次“天恩”号货轮从上海到鹿特丹依次穿过的大洋是",
+   "options": {
+    "A": "太平洋—印度洋—大西洋",
+    "B": "太平洋—大西洋—印度洋",
+    "C": "太平洋—印度洋—北冰洋",
+    "D": "太平洋—北冰洋—大西洋"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "大洲和大洋"
+   ],
+   "source": "七年级上册 第3单元 陆地和海洋",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_14_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_15",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图5“北极东北航道与苏伊士运河航道路线图”，据此完成14-15题。\n相较于苏伊士运河航道，北极东北航道会",
+   "options": {
+    "A": "缩短中欧空间距离",
+    "B": "严重破坏北极环境",
+    "C": "增加轮船货物运量",
+    "D": "提高货物运输效率"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "极地地区"
+   ],
+   "source": "七年级下册 第11单元 极地地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_15_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_16",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "海洋特别保护区一般设置在海洋生态系统敏感脆弱，但资源密度大、涉海产业多、开发强度高的海域，通过设置海洋特别保护区对这些海域进行有效保护和科学开发。读图6“我国海洋特别保护区分布”，据此完成16-17题。\n图中我国海洋特别保护区密度最大的海域是",
+   "options": {
+    "A": "渤海",
+    "B": "黄海",
+    "C": "东海",
+    "D": "南海"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "疆域"
+   ],
+   "source": "八年级上册 第1单元 从世界看中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_16_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_17",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图6“我国海洋特别保护区分布”，据此完成16-17题。\n海洋特别保护区内的城市发展经济的合理措施有",
+   "options": {
+    "A": "建设工业基地",
+    "B": "加快资源开采",
+    "C": "发展生态旅游",
+    "D": "停止人类活动"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "工业"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_17_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_18",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "“派出昆仑五色流，一支黄浊贯中州。吹沙走浪几千里，转侧屋间无处求。”是王安石对黄河的描述。读图7“黄河流域示意简图”，据此完成18-19题。\n“一支黄浊贯中州”主要反映了黄河",
+   "options": {
+    "A": "流速快",
+    "B": "含沙量大",
+    "C": "流量大",
+    "D": "结冰期长"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "河流与湖泊"
+   ],
+   "source": "八年级上册 第2单元 中国的自然环境",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_18_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_19",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图7“黄河流域示意简图”，据此完成18-19题。\n针对黄河某河段“转侧屋间无处求”，该河段可采取的有效治理措施是",
+   "options": {
+    "A": "加固堤坝",
+    "B": "水土保持",
+    "C": "退耕还林",
+    "D": "合理放牧"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "河流与湖泊"
+   ],
+   "source": "八年级上册 第2单元 中国的自然环境",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_19_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_20",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "日本工业原料和燃料主要依赖进口，而澳大利亚西部多大型优质露天铁矿，产品大量销往日本。读图8“日本主要工业区分布”“澳大利亚矿产资源分布”，据此完成20-21题。\n日本和澳大利亚的共同地理特征是",
+   "options": {
+    "A": "都位于板块交界处",
+    "B": "都是四面环海的岛国",
+    "C": "气候类型复杂多样",
+    "D": "工业分布在沿海地区"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "日本"
+   ],
+   "source": "七年级下册 第8单元 我们邻近的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_20_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_21",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图8“日本主要工业区分布”“澳大利亚矿产资源分布”，据此完成20-21题。\n与澳大利亚相比，日本工业发展的不利条件是",
+   "options": {
+    "A": "水资源短缺",
+    "B": "矿产资源匮乏",
+    "C": "劳动力不足",
+    "D": "科技力量薄弱"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "日本"
+   ],
+   "source": "七年级下册 第8单元 我们邻近的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_21_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_22",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "我国一直坚守耕地保护红线，提出粮食安全是“国之大者”，耕地是粮食生产的命根子。读图9“我国与世界人均耕地面积比较示意图和我国主要粮食作物集中产区分布图”，据此完成22-24题。\n我国必须“坚守耕地保护红线”的原因是",
+   "options": {
+    "A": "耕地空间分布不均",
+    "B": "耕地类型不齐全",
+    "C": "耕地资源总量充足",
+    "D": "人均耕地面积小"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "土地资源"
+   ],
+   "source": "八年级上册 第3单元 中国的自然资源",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_22_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_23",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图9“我国与世界人均耕地面积比较示意图和我国主要粮食作物集中产区分布图”，据此完成22-24题。\n我国小麦集中产区与水稻集中产区的共同优势自然条件有",
+   "options": {
+    "A": "热量充足",
+    "B": "雨热同期",
+    "C": "降水丰沛",
+    "D": "平原广阔"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "农业"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_23_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_24",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图9“我国与世界人均耕地面积比较示意图和我国主要粮食作物集中产区分布图”，据此完成22-24题。\n结合我国耕地资源现状，保障我国粮食安全的正确做法有：①少用农药，降低耕地污染；②开垦草地，增加耕地面积；③加强监管，禁止土地流转；④合理规划，避免乱占耕地。",
+   "options": {
+    "A": "①②",
+    "B": "②③",
+    "C": "③④",
+    "D": "①④"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "土地资源"
+   ],
+   "source": "八年级上册 第3单元 中国的自然资源",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_24_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_25",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "欧洲西部作为世界领先的风力发电地区之一，海上风电是其发展风电的重要领域。读图10“欧洲西部海上风电场分布图”，据此完成25-26题。\n欧洲西部沿海国家建设海上风电场的优势有：①设施完善，技术发达；②劳动力丰富且成本低；③濒临海洋，位置优越；④海域广阔，风力强劲。",
+   "options": {
+    "A": "①②③",
+    "B": "①②④",
+    "C": "①③④",
+    "D": "②③④"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "欧洲西部"
+   ],
+   "source": "七年级下册 第9单元 东半球其他的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_25_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_26",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图10“欧洲西部海上风电场分布图”，据此完成25-26题。\n欧洲西部沿海国家大力推广海上风电产业主要是为了",
+   "options": {
+    "A": "淘汰传统能源",
+    "B": "保护生态环境",
+    "C": "降低用电成本",
+    "D": "增加居民收入"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "欧洲西部"
+   ],
+   "source": "七年级下册 第9单元 东半球其他的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_26_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_27",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "松嫩平原和江汉平原都是我国著名的商品粮产地，两地农作物成熟期有明显差异，松嫩平原的农作物处于生长期时，江汉平原大部分早熟作物已进入成熟、收割阶段。读图11“松嫩平原和江汉平原位置示意”，据此完成27-29题。\n松嫩平原和江汉平原两地的农作物熟制分别是",
+   "options": {
+    "A": "一年两熟、两年三熟",
+    "B": "一年一熟、一年两熟至三熟",
+    "C": "一年两熟、一年一熟",
+    "D": "一年三熟、两年三熟"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "农业"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_27_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_28",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图11“松嫩平原和江汉平原位置示意”，据此完成27-29题。\n影响松嫩平原和江汉平原农作物成熟期差异的主要因素是",
+   "options": {
+    "A": "地形地势",
+    "B": "土壤类型",
+    "C": "纬度位置",
+    "D": "海陆位置"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "农业"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_28_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_29",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图11“松嫩平原和江汉平原位置示意”，据此完成27-29题。\n如果要在松嫩平原推广江汉平原的农作物，首先要",
+   "options": {
+    "A": "改良土壤肥力",
+    "B": "培育耐寒品种",
+    "C": "引入灌溉水源",
+    "D": "改变耕作方式"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "农业"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_29_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_30",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "长江是中华民族的生命河，也是中华民族发展的重要支撑。长江经济带发展战略定位必须坚持生态优先、绿色发展，共抓大保护、不搞大开发。读图12“长江经济带”，据此完成30-31题。\n长江是长江经济带的纽带体现在",
+   "options": {
+    "A": "“黄金水道”的航运价值",
+    "B": "“鱼米之乡”的旅游价值",
+    "C": "“水能宝库”的灌溉价值",
+    "D": "“塞上江南”的农业价值"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "河流与湖泊"
+   ],
+   "source": "八年级上册 第2单元 中国的自然环境",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_30_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_31",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图12“长江经济带”，据此完成30-31题。\n实现“生态优先、绿色发展”，长江经济带应做到",
+   "options": {
+    "A": "大力发展旅游业",
+    "B": "工业污水直接排",
+    "C": "增加流域耕地量",
+    "D": "发展与保护同行"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "河流与湖泊"
+   ],
+   "source": "八年级上册 第2单元 中国的自然环境",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_31_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_32",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "马里亚纳海沟是世界上最深的海沟，位于菲律宾东部海域。在地质形成原因上符合板块构造学说。读图13“板块运动及马里亚纳海沟位置示意”，据此完成32-33题。\n马里亚纳海沟地处两大板块交界地带，这两大板块是",
+   "options": {
+    "A": "亚欧板块、美洲板块",
+    "B": "太平洋板块、印度洋板块",
+    "C": "亚欧板块、非洲板块",
+    "D": "太平洋板块、亚欧板块"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "撒哈拉以南非洲"
+   ],
+   "source": "七年级下册 第9单元 东半球其他的地区和国家",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_32_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_33",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图13“板块运动及马里亚纳海沟位置示意”，据此完成32-33题。\n马里亚纳海沟所处板块的运动方向是",
+   "options": {
+    "A": "→ →",
+    "B": "→ ←",
+    "C": "← ←",
+    "D": "← →"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "海陆的变迁"
+   ],
+   "source": "七年级上册 第3单元 陆地和海洋",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_33_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_wanwei_34",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "某地理兴趣小组探究气温的影响因素，搜集到世界某大洲局部地区某月等温线分布示意图（图14），据此完成34-35题。\n据图分析，该地区此时处于",
+   "options": {
+    "A": "春季",
+    "B": "夏季",
+    "C": "秋季",
+    "D": "冬季"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "气候"
+   ],
+   "source": "八年级上册 第2单元 中国的自然环境",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_34_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.2
+  },
+  {
+   "id": "xgeo_wanwei_35",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读图14“世界某大洲局部地区某月等温线分布示意图”，据此完成34-35题。\n影响甲、乙两地气温产生差异的主导因素是",
+   "options": {
+    "A": "地形地势",
+    "B": "人类活动",
+    "C": "纬度位置",
+    "D": "海陆位置"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球与地球仪"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_wanwei_35_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_01",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "截至2026年1月19日，天问二号探测器已在轨稳定飞行235天，科研团队正持续接收其从4000多万千米外传回的科学数据。今年天问二号将飞抵目标小行星2016HO3开展探测与采样，预计2027年底完成样品采集返回地球。读天问二号任务示意图，完成1-3题。\n天问二号探测器在轨稳定飞行235天时，太阳直射点最接近",
+   "options": {
+    "A": "20°N",
+    "B": "30°S",
+    "C": "20°S",
+    "D": "30°N"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球的运动"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_01_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_02",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读天问二号任务示意图，完成1-3题。\n该日，首都北京",
+   "options": {
+    "A": "昼短夜长",
+    "B": "昼长夜短",
+    "C": "昼夜平分",
+    "D": "出现极昼"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "北京"
+   ],
+   "source": "八年级下册 第7单元 北方地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_02_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_03",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读天问二号任务示意图，完成1-3题。\n天问二号探测器将实施小行星2016HO3伴飞、采样、返回任务，这体现了",
+   "options": {
+    "A": "我国科技领先世界所有国家",
+    "B": "我国对宇宙的研究已十分透彻",
+    "C": "我国的小行星研究绝对领先",
+    "D": "我国取得太空探索技术的突破"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球的宇宙环境"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_03_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_04",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "重庆市民间文物保护组织举行了一次本地考察活动，活动设定的区域范围等高线分布如图所示。据此完成4-6题。\n图中村落",
+   "options": {
+    "A": "位于高原上",
+    "B": "沿河流分布",
+    "C": "位于南温带",
+    "D": "位于甲山北方"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "世界的地形"
+   ],
+   "source": "七年级上册 第3单元 陆地和海洋",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_04_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_05",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读村落周边等高线分布示意图，完成4-6题。\n如果只考虑海拔因素，当古桥上气温为28℃时，①②③④处气温可能是26℃的是",
+   "options": {
+    "A": "①",
+    "B": "②",
+    "C": "③",
+    "D": "④"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "地形图的判读"
+   ],
+   "source": "七年级上册 第2单元 地图",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_05_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_06",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读村落周边等高线分布示意图，完成4-6题。\n图中村落因多古祠堂、古民居、古牌坊等吸引了众多文物保护爱好者的关注，领队想要拍摄村落全貌，在①②③④处应选择的最佳拍摄地点是",
+   "options": {
+    "A": "①",
+    "B": "②",
+    "C": "③",
+    "D": "④"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "极地地区"
+   ],
+   "source": "七年级下册 第11单元 极地地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_06_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.28
+  },
+  {
+   "id": "xgeo_yiben_07",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "下表为我国第五次至第七次人口普查的年龄结构。据此完成7-8题。\n据表可知，第五次全国人口普查以来，我国人口年龄结构的变化特征是",
+   "options": {
+    "A": "0-14岁人口比重先升后降",
+    "B": "15-59岁人口比重先降后升",
+    "C": "60岁及以上人口比重持续上升",
+    "D": "各年龄段人口比重均持续上升"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "人口"
+   ],
+   "source": "八年级上册 第1单元 从世界看中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_07_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_08",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "下表为我国第五次至第七次人口普查的年龄结构。据此完成7-8题。\n基于我国人口年龄结构的变化，未来20年我国需：①逐步完善城乡养老服务体系；②鼓励和支持适龄夫妻按政策生育；③发展劳动力需求量大的产业；④扩大各类婴幼儿消费品生产规模。",
+   "options": {
+    "A": "①②",
+    "B": "③④",
+    "C": "①③",
+    "D": "②④"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "人口"
+   ],
+   "source": "八年级上册 第1单元 从世界看中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_08_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_09",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "自2025年1月1日起，哈萨克斯坦、乌兹别克斯坦等国正式成为金砖伙伴国。图1为中亚地区简图，图2为哈萨克斯坦某城市气候统计图。据此完成9-11题。\n影响中亚降水的主要因素是",
+   "options": {
+    "A": "纬度位置",
+    "B": "海陆位置",
+    "C": "地形地势",
+    "D": "人类活动"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球与地球仪"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_09_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_10",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读中亚地区简图和哈萨克斯坦某城市气候统计图，完成9-11题。\n关于哈萨克斯坦的叙述，正确的是",
+   "options": {
+    "A": "位于中亚南部",
+    "B": "东侧濒临里海",
+    "C": "阿姆河流经全境",
+    "D": "棉花量大质优"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "多变的天气"
+   ],
+   "source": "七年级上册 第4单元 天气与气候",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_10_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.18
+  },
+  {
+   "id": "xgeo_yiben_11",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读中亚地区简图和哈萨克斯坦某城市气候统计图，完成9-11题。\n中国从中亚进口油气资源的主要运输方式是",
+   "options": {
+    "A": "铁路运输",
+    "B": "海洋运输",
+    "C": "公路运输",
+    "D": "管道运输"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "交通运输"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_11_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_12",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "2025年3月1日，我国在秦岭站建设的首个规模化新能源系统“水滴形”风机正式启用，这是我国为适应南极环境研发的风能设备。下图分别为我国南极科学考察站分布图和“水滴形”风机景观图。据此完成12-13题。\n“水滴形”风机需要适应的环境不包括",
+   "options": {
+    "A": "暴雨",
+    "B": "低温",
+    "C": "烈风",
+    "D": "干燥"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "环境保护与发展"
+   ],
+   "source": "八年级上册 第5单元 建设美丽中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_12_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 0.43
+  },
+  {
+   "id": "xgeo_yiben_13",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读我国南极科学考察站分布图和“水滴形”风机景观图，完成12-13题。\n“水滴形”风机保障了极地科考的纯绿色运行，下列做法与其目的一致的是",
+   "options": {
+    "A": "大力开发南极旅游资源",
+    "B": "大量捕捞南极渔业资源",
+    "C": "配套开发极地清洁能源",
+    "D": "加大开采极地矿产资源"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "极地地区"
+   ],
+   "source": "七年级下册 第11单元 极地地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_13_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_14",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "高标准农田是通过土地整治、设施配套和生态改良等措施建设的现代化农田。近年来，河南依靠智慧节水灌溉，安徽发挥杂交水稻种业优势，不断巩固其作为国家粮食生产大省的地位。读两省位置、地形示意图和河南省高标准农田景观图，完成14-16题。\n从农业发展的条件看",
+   "options": {
+    "A": "两省均位于海河流域",
+    "B": "河南东部平原零散破碎",
+    "C": "两省水热条件配合好",
+    "D": "安徽南部平原集中连片"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "农业"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_14_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_15",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读两省位置、地形示意图和河南省高标准农田景观图，完成14-16题。\n高标准农田建设的主要目的是：①田成方、路相通、渠相连，提高农业机械化水平；②提高农业抗灾减灾能力，促进农业可持续发展；③大量使用化肥农药，实现农业高产稳产；④改良土壤、合理灌溉，提高耕地质量。",
+   "options": {
+    "A": "①②③",
+    "B": "①③④",
+    "C": "②③④",
+    "D": "①②④"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "土地资源"
+   ],
+   "source": "八年级上册 第3单元 中国的自然资源",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_15_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_16",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读两省位置、地形示意图和河南省高标准农田景观图，完成14-16题。\n为巩固国家粮食安全，两省未来的努力方向是",
+   "options": {
+    "A": "科技创新，高效利用土地资源",
+    "B": "安徽加大热带水果育种",
+    "C": "建立预警机制，消除灾害天气",
+    "D": "河南扩大水稻种植面积"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "土地资源"
+   ],
+   "source": "八年级上册 第3单元 中国的自然资源",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_16_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_17",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "我国是世界上受台风影响较频繁的国家之一。图1为我国台风登陆月次数统计图（1949-2023年），图2为我国台风登陆地区次数统计图（1949-2017年）。据此完成17-18题。\n据图分析我国台风的分布规律，可知我国台风多发季节与主要登陆地区分别是",
+   "options": {
+    "A": "夏秋季节和东海、黄海沿岸地区",
+    "B": "春夏季节和东南沿海地区",
+    "C": "春夏季节和东海、黄海沿岸地区",
+    "D": "夏秋季节和东南沿海地区"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "疆域"
+   ],
+   "source": "八年级上册 第1单元 从世界看中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_17_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_18",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读我国台风登陆月次数和登陆地区次数统计图，完成17-18题。\n针对某城镇（乡村）低洼区域内居民区，因台风影响可能被淹的问题，下列防御措施与作用匹配正确的是",
+   "options": {
+    "A": "修建防洪堤——控制低洼地区水位",
+    "B": "修建排水管网——减少台风带来的强风破坏",
+    "C": "种植防风林——让地面积水更快消失",
+    "D": "清理河道淤泥——降低河道的过水能力"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "自然灾害与防灾减灾"
+   ],
+   "source": "八年级上册 第5单元 建设美丽中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_18_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_19",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "北京中轴线是我国重要文化遗产。下图为北京中轴线示意图。读图，完成19-20题。\n研学时，同学们想具体了解故宫的景点布局，将手机上的电子地图进行了放大操作，此时手机显示的电子地图",
+   "options": {
+    "A": "图幅变大",
+    "B": "图幅变小",
+    "C": "比例尺变大",
+    "D": "比例尺变小"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "北京"
+   ],
+   "source": "八年级下册 第7单元 北方地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_19_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_20",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读北京中轴线示意图，完成19-20题。\n北京中轴线入选《世界遗产名录》，将更加凸显北京是",
+   "options": {
+    "A": "全国的文化中心",
+    "B": "全国的政治中心",
+    "C": "国际交往中心",
+    "D": "全国的科技创新中心"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "北京"
+   ],
+   "source": "八年级下册 第7单元 北方地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_20_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_21",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "港澳与台湾在历史、政治、经济、文化等方面均与祖国大陆有着广泛而密切的联系。读海峡两岸示意图及粤港澳大湾区分布示意图，完成21-23题。\n台湾岛",
+   "options": {
+    "A": "隔台湾海峡与广东、福建省相望",
+    "B": "受地形影响，铁路线呈环状分布",
+    "C": "受陆地面积影响，河流短小湍急",
+    "D": "东部平坦开阔，人口城市较集中"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "台湾省"
+   ],
+   "source": "八年级下册 第8单元 南方地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_21_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_22",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读海峡两岸示意图及粤港澳大湾区分布示意图，完成21-23题。\n与内地相比，粤港澳大湾区最独特的发展优势是",
+   "options": {
+    "A": "空置土地较多，租金便宜",
+    "B": "工农业基础好，科技发达",
+    "C": "海陆交通便捷，江海联运",
+    "D": "著名的侨乡，吸引外资"
+   },
+   "answer": "D",
+   "analysis": "",
+   "knowledgePoints": [
+    "农业"
+   ],
+   "source": "八年级上册 第4单元 中国的经济发展",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_22_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_23",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "下",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读海峡两岸示意图及粤港澳大湾区分布示意图，完成21-23题。\n港澳台的共同特征是",
+   "options": {
+    "A": "整体地狭人稠",
+    "B": "文化一脉相承",
+    "C": "世界航运中心",
+    "D": "扼守台湾海峡"
+   },
+   "answer": "B",
+   "analysis": "",
+   "knowledgePoints": [
+    "台湾省"
+   ],
+   "source": "八年级下册 第8单元 南方地区",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_23_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_24",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 7,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "西藏自治区的芒康县是世界上海拔较高的葡萄种植区之一，芒康葡萄品质优良，已获得国家农产品地理标志认证。下图为芒康县位置示意图和各月多年平均降水量统计图。读图，完成24-25题。\n芒康县成为优质葡萄产区的自然条件有：①位于河谷，海拔较低，气温较高；②属高原山地气候，昼夜温差大；③空气稀薄，光照强；④全年少雨，夏季有冰雪融水灌溉。",
+   "options": {
+    "A": "①②③",
+    "B": "①②④",
+    "C": "①③④",
+    "D": "①②③④"
+   },
+   "answer": "A",
+   "analysis": "",
+   "knowledgePoints": [
+    "地球的运动"
+   ],
+   "source": "七年级上册 第1单元 地球",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_24_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  },
+  {
+   "id": "xgeo_yiben_25",
+   "stage": "junior_high",
+   "subjectKey": "geography",
+   "grade": 8,
+   "semester": "上",
+   "questionType": "single_choice",
+   "difficultyStars": 2,
+   "text": "读芒康县位置示意图和各月多年平均降水量统计图，完成24-25题。\n为促进芒康县葡萄产业的可持续发展，以下措施可行的有：①优化种植技术，提高葡萄品质；②扩大种植面积，提高葡萄产量；③发展葡萄深加工，提高产品附加值；④降低营销成本，专注线下销售。",
+   "options": {
+    "A": "①②",
+    "B": "③④",
+    "C": "①③",
+    "D": "②④"
+   },
+   "answer": "C",
+   "analysis": "",
+   "knowledgePoints": [
+    "环境保护与发展"
+   ],
+   "source": "八年级上册 第5单元 建设美丽中国",
+   "figureSvg": "<img src=\"img/geo/xgeo_yiben_25_1.webp\" alt=\"题图\" loading=\"lazy\">",
+   "_score": 1.0
+  }
+ ]
+}

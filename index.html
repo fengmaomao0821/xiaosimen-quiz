@@ -120,6 +120,8 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
 .stem{font-size:calc(var(--fs) + .5px);line-height:1.72;margin:8px 0 12px;word-break:break-word;font-weight:500}
 .fig{margin:0 0 14px;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line);overflow:hidden}
 .fig svg{display:block;width:100%;height:auto;max-height:44vh}
+.fig img{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain;margin:0 auto;border-radius:8px}
+.fig img+img{margin-top:6px}
 .opts{display:flex;flex-direction:column;gap:9px}
 .opt{
   display:flex;gap:10px;align-items:flex-start;padding:12px 13px;border-radius:12px;min-height:48px;
@@ -408,7 +410,7 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
 <div class="sheetbox" id="sheetBox"></div>
 <input type="file" id="fileImport" accept=".json,application/json" class="hide">
 
-<script src="js/data.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="js/data.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
