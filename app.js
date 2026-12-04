@@ -7,7 +7,7 @@
   var SUBJ = {}; SUBS.forEach(function (s) { SUBJ[s.k] = s; });
   var byId = {}; QS.forEach(function (q) { q._u = UNITS[q.u]; byId[q.i] = q; });
   var DAY = 86400000;
-  var APP_VER = 'v5';
+  var APP_VER = 'v6';
   var KEY = 'xsm.v1';
   var GRADE_CN = { 7: '七', 8: '八', 9: '九' };
 
@@ -1017,7 +1017,8 @@
     $('#mSrcs').innerHTML = cnt + '<br>单元 ' + UNITS.length + ' 个 · 知识点 ' + KPS.length + ' 个 · 背诵模板 ' + TPL.length + ' 条' +
       '<div style="margin-top:8px;line-height:1.7">' + esc(QB.credit || '') + '</div>' +
       '<div style="margin-top:6px">数据只存在这台手机的浏览器里，换设备或清理 Safari 数据前请先导出进度。</div>' +
-      '<div style="margin-top:8px">当前版本 ' + APP_VER + '　·　缓存 xsm-v5</div>';
+      '<div style="margin-top:8px">当前版本 ' + APP_VER + '　·　缓存 xsm-v6</div>' +
+      '<div style="margin-top:4px">整理人　冯茂茂</div>';
   }
 
   /* ---------------- 导入导出 ---------------- */
