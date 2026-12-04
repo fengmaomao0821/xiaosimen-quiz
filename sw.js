@@ -1,10 +1,10 @@
 /* 小四门刷题 · 离线缓存 */
-var CACHE = 'xsm-v4';
+var CACHE = 'xsm-v5';
 var ASSETS = [
   './',
   './index.html',
-  './app.js',
-  './js/data.js',
+  './app.js?v=5',
+  './js/data.js?v=5',
   './manifest.json',
   './icons/icon-180.png',
   './icons/icon-192.png',
@@ -25,6 +25,8 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+/* 页面走网络优先（保证每次拿到最新 HTML）；静态资源走缓存优先，
+   但 HTML 里的资源都带 ?v= 版本号，升级时天然绕过旧缓存 */
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
@@ -39,15 +41,12 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   e.respondWith(
-    caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (r) {
-        if (r && r.status === 200) {
-          var copy = r.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return r;
-      });
-    })
+    fetch(req).then(function (r) {
+      if (r && r.status === 200 && req.url.indexOf(location.origin) === 0) {
+        var copy = r.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      }
+      return r;
+    }).catch(function () { return caches.match(req); })
   );
 });

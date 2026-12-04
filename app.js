@@ -7,6 +7,7 @@
   var SUBJ = {}; SUBS.forEach(function (s) { SUBJ[s.k] = s; });
   var byId = {}; QS.forEach(function (q) { q._u = UNITS[q.u]; byId[q.i] = q; });
   var DAY = 86400000;
+  var APP_VER = 'v5';
   var KEY = 'xsm.v1';
   var GRADE_CN = { 7: '七', 8: '八', 9: '九' };
 
@@ -1015,7 +1016,8 @@
     }).join(' · ');
     $('#mSrcs').innerHTML = cnt + '<br>单元 ' + UNITS.length + ' 个 · 知识点 ' + KPS.length + ' 个 · 背诵模板 ' + TPL.length + ' 条' +
       '<div style="margin-top:8px;line-height:1.7">' + esc(QB.credit || '') + '</div>' +
-      '<div style="margin-top:6px">数据只存在这台手机的浏览器里，换设备或清理 Safari 数据前请先导出进度。</div>';
+      '<div style="margin-top:6px">数据只存在这台手机的浏览器里，换设备或清理 Safari 数据前请先导出进度。</div>' +
+      '<div style="margin-top:8px">当前版本 ' + APP_VER + '　·　缓存 xsm-v5</div>';
   }
 
   /* ---------------- 导入导出 ---------------- */
@@ -1207,7 +1209,16 @@
     renderFilters();
 
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      navigator.serviceWorker.register('sw.js').catch(function () { });
+      var hadCtrl = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        try { reg.update(); } catch (e) { }
+      }).catch(function () { });
+      var reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (reloaded || !hadCtrl) return;
+        reloaded = true;
+        location.reload();
+      });
     }
   }
   document.addEventListener('DOMContentLoaded', boot);
