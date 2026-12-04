@@ -1,5 +1,5 @@
 /* 小四门刷题 · 离线缓存 */
-var CACHE = 'xsm-v2';
+var CACHE = 'xsm-v3';
 var ASSETS = [
   './',
   './index.html',

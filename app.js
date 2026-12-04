@@ -16,9 +16,9 @@
     set: {
       theme: 'auto', fs: 16, goal: 30,
       subj: '', book: '', unit: 0, mode: 'seq', pos: {},
-      rKind: 'tpl', rSubj: '', rBook: '', rOnly: 0,
+      rKind: 'tpl', rSubj: '', rBook: '', rOnly: 0, rPos: {},
       eSubj: '', eBook: '', ePreset: 'q20',
-      wSubj: '', wTab: 'wrong', fSubj: ''
+      wSubj: '', wTab: 'wrong', fSubj: '', rq: {}
     }
   };
   var ST = JSON.parse(JSON.stringify(DEF));
@@ -31,6 +31,8 @@
     }
   } catch (e) { }
   if (!ST.set.pos || typeof ST.set.pos !== 'object') ST.set.pos = {};
+  if (!ST.set.rPos || typeof ST.set.rPos !== 'object') ST.set.rPos = {};
+  if (!ST.set.rq || typeof ST.set.rq !== 'object') ST.set.rq = {};
 
   var saveTimer = null;
   function save() {
@@ -97,7 +99,7 @@
 
   /* ---------------- 智能计时 ---------------- */
   var TIME = { on: false, last: 0, sec: 0, paused: false };
-  var IDLE_MS = 30000;
+  var IDLE_MS = 90000;
 
   function touch() {
     TIME.last = Date.now();
@@ -219,14 +221,35 @@
 
   function renderContinueCard(p) {
     var box = $('#continueCard'), s = ST.set;
-    var last = s.pos[posKey()];
-    var at = last ? p.map(function (q) { return q.i; }).indexOf(last) : -1;
-    if (s.mode !== 'seq' || at < 0) { box.classList.add('hide'); return; }
+    var ids = null, at = 0, label = '';
+    if (s.mode === 'seq') {
+      var last = s.pos[posKey()];
+      var idx = last ? p.map(function (q) { return q.i; }).indexOf(last) : -1;
+      if (idx >= 0) {
+        ids = p.map(function (q) { return q.i; });
+        at = idx;
+        label = '第 ' + (idx + 1) + ' / ' + p.length + ' 题';
+      }
+    } else {
+      var rq = randResume(p);
+      if (rq) {
+        ids = rq.ids; at = rq.at;
+        label = '随机队列 第 ' + (at + 1) + ' / ' + rq.ids.length + ' 题';
+      }
+    }
+    if (!ids) { box.classList.add('hide'); return; }
     box.classList.remove('hide');
     box.innerHTML = '<h3>上次的进度</h3>' +
-      '<div class="muted" style="font-size:13.5px">' + esc(scopeLabel()) + ' · 第 ' + (at + 1) + ' / ' + p.length + ' 题</div>' +
+      '<div class="muted" style="font-size:13.5px">' + esc(scopeLabel()) + ' · ' + label + '</div>' +
       '<div class="actions"><button class="btn" id="btnContinue">接着刷</button></div>';
-    $('#btnContinue').onclick = function () { startSession(p.map(function (q) { return q.i; }), scopeLabel(), at); };
+    $('#btnContinue').onclick = function () { startSession(ids, scopeLabel(), at); };
+  }
+
+  function randResume(p) {
+    var s = ST.set, rq = s.rq;
+    if (s.mode !== 'rand' || !rq || rq.key !== posKey() || !rq.ids || !rq.ids.length) return null;
+    if ((rq.at || 0) >= rq.ids.length) return null;
+    return { ids: rq.ids.slice(), at: Math.max(0, rq.at || 0) };
   }
 
   function renderTodayCard() {
@@ -248,7 +271,7 @@
   }
 
   /* ---------------- 答题会话 ---------------- */
-  var Q = { ids: [], i: 0, sel: -1, graded: false, right: 0, done: 0, title: '', noPos: false };
+  var Q = { ids: [], i: 0, sel: -1, graded: false, right: 0, done: 0, title: '', noPos: false, ans: {} };
 
   function paintFav() {
     var id = Q.ids[Q.i], on = !!ST.fav[id];
@@ -268,7 +291,7 @@
   function startSession(ids, title, startAt, noPos) {
     if (!ids.length) { toast('这个范围还没有题目'); return; }
     var s = Math.max(0, Math.min(startAt || 0, ids.length - 1));
-    Q = { ids: ids, i: s, sel: -1, graded: false, right: 0, done: 0, title: title || (ids.length + ' 题'), noPos: !!noPos };
+    Q = { ids: ids, i: s, sel: -1, graded: false, right: 0, done: 0, title: title || (ids.length + ' 题'), noPos: !!noPos, ans: {} };
     TIME.sec = 0; TIME.paused = false; touch();
     $('#hBadge').textContent = title || '';
     showView('quiz', 'practice');
@@ -279,7 +302,7 @@
     var q = byId[Q.ids[Q.i]];
     if (!q) return;
     $('#qBar').style.width = ((Q.i + 1) / Q.ids.length * 100) + '%';
-    $('#qIdx').textContent = (Q.i + 1) + ' / ' + Q.ids.length;
+    $('#qIdx').textContent = Q.ids.length === 1 ? '单题练习' : (Q.i + 1) + ' / ' + Q.ids.length;
     $('#qSubj').innerHTML = '<span style="color:' + subjColor(q._u.s) + '">' + esc(subjName(q._u.s)) + '</span> · ' + esc(q._u.n);
     paintFav(); paintFlag();
     $('#qStem').textContent = q.t;
@@ -296,17 +319,18 @@
     });
     $('#qFb').classList.add('hide');
     $('#qFb').innerHTML = '';
-    $('#btnNext').textContent = Q.i >= Q.ids.length - 1 ? '完成' : '下一题';
+    var picked = Q.ans[q.i];
+    Q.graded = picked !== undefined;
+    Q.sel = Q.graded ? picked : -1;
+    if (Q.graded) paintAnswer(q, picked);
+    $('#btnNext').textContent = Q.ids.length === 1 ? '完成' : (Q.i >= Q.ids.length - 1 ? '完成' : '下一题');
+    $('#btnNext').classList.toggle('lock', !Q.graded);
     $('#btnPrev').disabled = Q.i === 0;
     paintTimer();
   }
 
-  function pick(idx) {
-    if (Q.graded) return;
-    var q = byId[Q.ids[Q.i]];
+  function paintAnswer(q, idx) {
     var ok = idx === q.a;
-    Q.graded = true; Q.sel = idx; Q.done++; if (ok) Q.right++;
-    record(q, ok, Q.noPos);
     var opts = $('#qOpts').children;
     for (var i = 0; i < opts.length; i++) {
       opts[i].classList.remove('sel');
@@ -320,6 +344,17 @@
       '<div class="ana">' + esc(q.e || '暂无解析') + '</div>' +
       (q.p && q.p.length ? '<div class="ana tiny" style="color:var(--ink3)">知识点：' + q.p.map(function (i) { return esc(KPS[i]); }).join(' / ') + '</div>' : '') +
       '<div class="ana tiny" style="color:var(--ink3);margin-top:8px">看完解析，点下面的「' + (Q.i >= Q.ids.length - 1 ? '完成' : '下一题') + '」继续</div>';
+  }
+
+  function pick(idx) {
+    var q = byId[Q.ids[Q.i]];
+    if (!q || Q.ans[q.i] !== undefined) return;
+    var ok = idx === q.a;
+    Q.ans[q.i] = idx;
+    Q.graded = true; Q.sel = idx; Q.done++; if (ok) Q.right++;
+    record(q, ok, Q.noPos);
+    paintAnswer(q, idx);
+    $('#btnNext').classList.remove('lock');
   }
 
   function record(q, ok, noPos) {
@@ -336,13 +371,22 @@
       r.due = Date.now() + DAY;
     }
     var d = dayRec(); d.n++; if (ok) d.r++;
-    // 记位置
-    if (!noPos && ST.set.mode === 'seq') ST.set.pos[posKey()] = q.i;
+    // 记位置：顺序模式记「下一题」，随机模式记整个队列
+    if (!noPos) {
+      if (ST.set.mode === 'seq') {
+        var nx = Q.ids[Q.i + 1];
+        ST.set.pos[posKey()] = nx || q.i;
+      } else {
+        ST.set.rq = { key: posKey(), ids: Q.ids.slice(), at: Q.i + 1 };
+      }
+    }
     save();
   }
 
   function nextQ() {
-    if (Q.i >= Q.ids.length - 1) { finishSession(); return; }
+    var id = Q.ids[Q.i];
+    if (Q.ans[id] === undefined) { toast('先选一个答案，再点下一题'); return; }
+    if (Q.i >= Q.ids.length - 1) { finishSession(true); return; }
     Q.i++; Q.sel = -1; Q.graded = false;
     renderQ(); window.scrollTo(0, 0);
   }
@@ -352,9 +396,14 @@
     renderQ(); window.scrollTo(0, 0);
   }
 
-  function finishSession() {
+  function finishSession(complete) {
     var total = Q.done, right = Q.right;
     var sec = TIME.sec;
+    if (complete && !Q.noPos) {
+      if (ST.set.mode === 'seq') delete ST.set.pos[posKey()];
+      else delete ST.set.rq;
+      save();
+    }
     showView('result', 'practice');
     $('#hTitle').textContent = '本轮结果';
     $('#resCard').innerHTML =
@@ -385,6 +434,8 @@
     return out;
   }
 
+  var W = { show: 40 }, F = { show: 40 };
+
   function favIds(subj) {
     var out = [];
     QS.forEach(function (q) {
@@ -412,11 +463,12 @@
     $('#wFixed').textContent = fixed;
 
     var items = [{ v: '', t: '全部' }].concat(SUBS.map(function (x) { return { v: x.k, t: x.n }; }));
-    chipRow($('#wFilter'), items, ST.set.wSubj, function (v) { ST.set.wSubj = v; save(); renderWrong(); });
+    chipRow($('#wFilter'), items, ST.set.wSubj, function (v) { ST.set.wSubj = v; W.show = 40; save(); renderWrong(); });
 
     var list = $('#wList'); list.innerHTML = '';
     if (!all.length) { list.innerHTML = '<div class="empty">还没有错题，去刷题吧</div>'; return; }
-    all.slice(0, 80).forEach(function (x, idx) {
+    var shown = Math.min(all.length, W.show);
+    all.slice(0, shown).forEach(function (x, idx) {
       var it = el('div', 'item');
       var overdue = (x.r.due || 0) <= Date.now();
       it.innerHTML = '<div class="no">' + (idx + 1) + '</div>' +
@@ -427,6 +479,12 @@
       it.onclick = function () { startSession([x.q.i], '错题重做', 0, true); };
       list.appendChild(it);
     });
+    if (all.length > shown) {
+      list.insertAdjacentHTML('beforeend',
+        '<div style="margin-top:12px"><button class="btn soft" id="wMore">还有 ' + (all.length - shown) + ' 条，加载更多</button>' +
+        '<div class="tiny" style="text-align:center;margin-top:6px">共 ' + all.length + ' 条，已显示 ' + shown + ' 条</div></div>');
+      $('#wMore').onclick = function () { W.show += 40; renderWrong(); };
+    }
   }
 
   function renderFav() {
@@ -443,14 +501,15 @@
     $('#fMaster').textContent = master;
 
     var items = [{ v: '', t: '全部' }].concat(SUBS.map(function (x) { return { v: x.k, t: x.n }; }));
-    chipRow($('#fFilter'), items, s.fSubj, function (v) { s.fSubj = v; save(); renderFav(); });
+    chipRow($('#fFilter'), items, s.fSubj, function (v) { s.fSubj = v; F.show = 40; save(); renderFav(); });
 
     var list = $('#fList'); list.innerHTML = '';
     if (!ids.length) {
       list.innerHTML = '<div class="empty">' + (all.length ? '这一科还没有收藏的题' : '还没有收藏。答题时点右上角「☆ 收藏」，题就收到这里') + '</div>';
       return;
     }
-    ids.slice(0, 120).forEach(function (id, idx) {
+    var shown = Math.min(ids.length, F.show);
+    ids.slice(0, shown).forEach(function (id, idx) {
       var q = byId[id], r = ST.rec[id] || {};
       var it = el('div', 'item');
       it.innerHTML = '<div class="no">' + (idx + 1) + '</div>' +
@@ -461,6 +520,12 @@
       it.onclick = function () { startSession([id], '收藏题', 0, true); };
       list.appendChild(it);
     });
+    if (ids.length > shown) {
+      list.insertAdjacentHTML('beforeend',
+        '<div style="margin-top:12px"><button class="btn soft" id="fMore">还有 ' + (ids.length - shown) + ' 条，加载更多</button>' +
+        '<div class="tiny" style="text-align:center;margin-top:6px">共 ' + ids.length + ' 条，已显示 ' + shown + ' 条</div></div>');
+      $('#fMore').onclick = function () { F.show += 40; renderFav(); };
+    }
   }
 
   /* ---------------- 背诵 ---------------- */
@@ -500,9 +565,13 @@
     chipRow($('#rOpt'), optItems, s.rOnly, function (v) { s.rOnly = v; save(); renderRecite(); });
 
     var cards = buildCards();
-    $('#rInfo').textContent = cards.length
+    var txt = cards.length
       ? '共 ' + cards.length + ' 张卡' + (s.rKind === 'tpl' ? '（模板库目前收录七年级上册历史与道法）' : '')
       : '这个范围还没有卡片，换个范围试试';
+    var last = ST.set.rPos[rKey()];
+    var at = last ? cards.map(function (c) { return c.id; }).indexOf(last) : -1;
+    if (at > 0) txt += ' · 上次背到第 ' + (at + 1) + ' 张';
+    $('#rInfo').textContent = txt;
   }
 
   function buildCards() {
@@ -533,14 +602,23 @@
     return out;
   }
 
+  function rKey() {
+    var s = ST.set;
+    return [s.rKind, s.rSubj, s.rBook, s.rOnly].join('|');
+  }
+
   function startRecite() {
     R.cards = buildCards();
     if (!R.cards.length) { toast('这个范围还没有卡片'); return; }
-    R.i = 0; R.shown = false;
+    var last = ST.set.rPos[rKey()];
+    var at = last ? R.cards.map(function (c) { return c.id; }).indexOf(last) : -1;
+    R.i = at > 0 ? at : 0;
+    R.shown = false;
     TIME.sec = 0; TIME.paused = false; touch();
     $('#reciteArea').classList.remove('hide');
     showView('recite', 'recite');
     renderFlash();
+    if (at > 0) toast('接着上次，第 ' + (at + 1) + ' 张');
     setTimeout(function () {
       var n = $('#reciteArea');
       window.scrollTo(0, Math.max(0, n.offsetTop - 46));
@@ -564,11 +642,11 @@
     } else {
       var qs = c.qs;
       head = '<div class="ftop">' +
-        '<span class="tag" style="background:var(--bg);color:' + subjColor(qs[0]._u.s) + ';font-size:11.5px;padding:3px 8px;border-radius:6px">' + esc(subjName(qs[0]._u.s)) + '</span>' +
+        '<span class="tag" style="background:var(--bg);color:' + subjColor(qs[0]._u.s) + ';font-size:11.5px;padding:3px 8px;border-radius:6px">' + esc(subjName(qs[0]._u.s)) + ' · ' + esc(bookOf(qs[0]._u)) + '</span>' +
         '<span class="timer" data-sess style="margin-left:auto;font-size:12px">00:00</span>' +
         '</div>' +
         '<div class="fq">' + esc(KPS[c.pid]) + '</div>' +
-        '<div class="tiny" style="margin-top:6px">' + esc(qs[0]._u.n.slice(0, 16)) + ' · 相关 ' + qs.length + ' 题</div>';
+        '<div class="tiny" style="margin-top:6px">' + esc(qs[0]._u.n) + ' · 本节 ' + qs.length + ' 道题，边看边默念答案</div>';
       if (R.shown) head += kpAnswer(c);
     }
     box.innerHTML = head;
@@ -603,16 +681,13 @@
   }
 
   function kpAnswer(c) {
-    var seen = {}, pts = [], ana = '';
-    c.qs.forEach(function (q) {
-      var txt = q.o[q.a];
-      if (!seen[txt]) { seen[txt] = 1; pts.push(txt); }
-      if (!ana && q.e) ana = q.e;
-    });
     var h = '<div class="ans">';
-    h += '<div class="klabel">要点</div>';
-    pts.slice(0, 4).forEach(function (p) { h += '<div class="blk">· ' + esc(p) + '</div>'; });
-    if (ana) h += '<div class="klabel">解析</div><div class="kbox">' + esc(ana) + '</div>';
+    c.qs.forEach(function (q) {
+      h += '<div class="qa">' +
+        '<div class="q"><span class="lb">问</span>' + esc(q.t) + '</div>' +
+        '<div class="a"><span class="lb">答</span>' + esc(q.o[q.a]) + '</div>' +
+        '</div>';
+    });
     return h + '</div>';
   }
 
@@ -624,11 +699,16 @@
     ST.rc[c.id] = rc;
     save();
     R.i++; R.shown = false;
+    ST.set.rPos[rKey()] = R.i < R.cards.length ? R.cards[R.i].id : '';
+    save();
     if (R.i >= R.cards.length) {
       var box = $('#flashCard');
       box.innerHTML = '<div class="empty">这一轮背完了<br><span class="tiny">' + R.cards.length + ' 张卡 · 用时 ' + fmtClock(TIME.sec) + '</span></div>';
       $('#rActions').innerHTML = '<button class="btn" id="rAgain">再背一轮</button>';
-      $('#rAgain').onclick = function () { startRecite(); };
+      $('#rAgain').onclick = function () {
+        ST.set.rPos[rKey()] = ''; save();
+        startRecite();
+      };
       $('#rBar').style.width = '100%';
       return;
     }
@@ -765,6 +845,7 @@
     var ids = E.ids.slice(), ans = E.ans, label = E.label;
     var right = 0, wrongIds = [];
     ids.forEach(function (id) {
+      if (ans[id] === undefined) return;   // 未答：不计入错题本，也不计做题数
       var q = byId[id];
       var ok = ans[id] === q.a;
       if (ok) right++; else wrongIds.push(id);
@@ -791,7 +872,8 @@
       '<div><div class="n">' + right + '/' + ids.length + '</div><div class="l">答对</div></div>' +
       '<div><div class="n">' + fmtClock(used) + '</div><div class="l">用时</div></div>' +
       '</div>' +
-      '<p class="tiny" style="margin:12px 0 0">' + (wrongIds.length ? '答错 ' + wrongIds.length + ' 题，已进错题本。' : '全对，厉害。') + '</p>';
+      '<p class="tiny" style="margin:12px 0 0">' + (wrongIds.length ? '答错 ' + wrongIds.length + ' 题，已进错题本。' : '没有答错。') +
+      (un > 0 ? ' 另有 ' + un + ' 题没作答，不计入错题本。' : '') + '</p>';
 
     $('#btnResList').classList.remove('hide');
     $('#btnResList').textContent = '展开逐题解析';
@@ -965,17 +1047,26 @@
     var kw = ($('#sInput').value || '').trim();
     var box = $('#sList');
     if (!kw) { box.innerHTML = ''; return; }
-    var res = QS.filter(function (q) {
-      return q.t.indexOf(kw) > -1 || q.o.join(' ').indexOf(kw) > -1;
-    }).slice(0, 40);
+    var res = [];
+    QS.forEach(function (q) {
+      if (res.length >= 40) return;
+      var where = '';
+      if (q.t.indexOf(kw) > -1 || q.o.join(' ').indexOf(kw) > -1) where = '';
+      else if (q.e && q.e.indexOf(kw) > -1) where = '解析命中';
+      else if ((q.p || []).some(function (pid) { return (KPS[pid] || '').indexOf(kw) > -1; })) where = '知识点命中';
+      else return;
+      res.push({ q: q, where: where });
+    });
     if (!res.length) { box.innerHTML = '<div class="card"><div class="empty">没搜到</div></div>'; return; }
     box.innerHTML = '';
     var card = el('div', 'card');
-    card.appendChild(el('div', 'tiny', '找到 ' + res.length + ' 题'));
-    res.forEach(function (q) {
+    card.appendChild(el('div', 'tiny', '找到 ' + res.length + ' 题（题干、选项、解析、知识点都搜）'));
+    res.forEach(function (x) {
+      var q = x.q;
       var it = el('div', 'item');
       it.innerHTML = '<div class="txt">' + esc(q.t.slice(0, 50)) + (q.t.length > 50 ? '…' : '') +
-        '<div class="tiny">' + esc(subjName(q._u.s)) + ' · ' + esc(q._u.n.slice(0, 12)) + '</div></div><div class="go">做 ›</div>';
+        '<div class="tiny">' + esc(subjName(q._u.s)) + ' · ' + esc(q._u.n.slice(0, 12)) +
+        (x.where ? ' · ' + x.where : '') + '</div></div><div class="go">做 ›</div>';
       it.onclick = function () { startSession([q.i], '搜索结果', 0, true); };
       card.appendChild(it);
     });
@@ -1010,6 +1101,8 @@
         var at = last ? ids.indexOf(last) : -1;
         if (at >= 0) startAt = at;
       } else {
+        var rq = randResume(p);
+        if (rq) { startSession(rq.ids, scopeLabel(), rq.at); return; }
         var fresh = [], seen = [];
         ids.forEach(function (id) { (practiced(id) ? seen : fresh).push(id); });
         fresh = shuffle(fresh); seen = shuffle(seen);
@@ -1026,7 +1119,7 @@
     $('#btnPrev').onclick = prevQ;
     $('#btnExit').onclick = function () {
       if (Q.done === 0) { showView('practice', 'practice'); renderFilters(); return; }
-      finishSession();
+      finishSession(false);
     };
     $('#btnFav').onclick = function () {
       var id = Q.ids[Q.i];

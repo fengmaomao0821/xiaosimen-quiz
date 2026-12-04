@@ -81,6 +81,7 @@ main{padding:12px 14px calc(env(safe-area-inset-bottom) + 80px)}
 .btn.soft{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:500}
 .btn.danger{background:var(--badbg);color:var(--bad);border:1px solid var(--bad)}
 .btn[disabled]{opacity:.45}
+.btn.lock{opacity:.55}
 
 nav{
   position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
@@ -105,7 +106,13 @@ nav button.on{color:var(--pri);font-weight:600}
   background:var(--bg);color:var(--ink2);border:1.5px solid var(--line);flex:none;transition:.12s}
 .favpill .st{font-size:16px;line-height:1}
 .favpill.on{background:var(--fav);border-color:var(--fav);color:#fff;font-weight:600}
+html[data-theme="dark"] .favpill.on{color:#1B2024}
 .favpill:active{opacity:.8}
+.qa{padding:12px 0;border-bottom:1px solid var(--line)}
+.qa:last-child{border-bottom:none;padding-bottom:2px}
+.qa .q{font-size:14.5px;line-height:1.72;word-break:break-word}
+.qa .a{margin-top:7px;font-size:14.5px;line-height:1.72;color:var(--ok);font-weight:600;word-break:break-word}
+.qa .lb{display:inline-block;font-size:11px;padding:1px 6px;border-radius:5px;background:var(--bg);color:var(--ink3);margin-right:6px;font-weight:400;vertical-align:1px}
 .timer{font-variant-numeric:tabular-nums;color:var(--pri);font-weight:600;font-size:12.5px}
 .stem{font-size:calc(var(--fs) + .5px);line-height:1.72;margin:8px 0 12px;word-break:break-word;font-weight:500}
 .fig{margin:0 0 14px;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line);overflow:hidden}
@@ -347,7 +354,7 @@ nav button.on{color:var(--pri);font-weight:600}
     <div class="card">
       <h3>学习时长</h3>
       <div id="mTime" class="muted" style="font-size:13.5px"></div>
-      <div class="tiny" style="margin-top:6px">只在答题、背诵、考试时计时；30 秒没操作自动暂停，锁屏不计。</div>
+      <div class="tiny" style="margin-top:6px">只在答题、背诵、考试时计时；90 秒没操作自动暂停，锁屏不计。</div>
     </div>
     <div class="card"><h3>连续打卡</h3><div id="mStreak" class="muted" style="font-size:13.5px"></div></div>
     <div class="card">
