@@ -101,6 +101,11 @@ nav button.on{color:var(--pri);font-weight:600}
 .qmeta .sp{flex:1}
 .qmeta .mini{font-size:12px;color:var(--ink3);padding:4px 8px;border-radius:8px;background:var(--bg);white-space:nowrap}
 .qmeta .mini.on{color:var(--fav)}
+.favpill{display:flex;align-items:center;gap:4px;font-size:12.5px;padding:5px 11px;border-radius:11px;
+  background:var(--bg);color:var(--ink2);border:1.5px solid var(--line);flex:none;transition:.12s}
+.favpill .st{font-size:16px;line-height:1}
+.favpill.on{background:var(--fav);border-color:var(--fav);color:#fff;font-weight:600}
+.favpill:active{opacity:.8}
 .timer{font-variant-numeric:tabular-nums;color:var(--pri);font-weight:600;font-size:12.5px}
 .stem{font-size:calc(var(--fs) + .5px);line-height:1.72;margin:8px 0 12px;word-break:break-word;font-weight:500}
 .fig{margin:0 0 14px;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line);overflow:hidden}
@@ -223,7 +228,7 @@ nav button.on{color:var(--pri);font-weight:600}
       <span class="tag subj" id="qSubj"></span>
       <span class="sp"></span>
       <span class="timer" id="qTimer" data-sess></span>
-      <button class="mini" id="btnFav">☆</button>
+      <button class="favpill" id="btnFav"><span class="st">☆</span><span>收藏</span></button>
       <button class="mini" id="btnFlag">⚑</button>
     </div>
     <div class="stem" id="qStem"></div>
@@ -260,19 +265,34 @@ nav button.on{color:var(--pri);font-weight:600}
     </div>
   </section>
 
-  <!-- 错题 -->
+  <!-- 错题 / 收藏 -->
   <section class="view" id="v-wrong">
-    <div class="stat" style="margin-bottom:12px">
-      <div><div class="n" id="wTotal">0</div><div class="l">错题总数</div></div>
-      <div><div class="n" id="wDue">0</div><div class="l">今日待复习</div></div>
-      <div><div class="n" id="wFixed">0</div><div class="l">已消灭</div></div>
+    <div class="row" id="wTabs" style="margin-bottom:12px"></div>
+    <div id="wPanel">
+      <div class="stat" style="margin-bottom:12px">
+        <div><div class="n" id="wTotal">0</div><div class="l">错题总数</div></div>
+        <div><div class="n" id="wDue">0</div><div class="l">今日待复习</div></div>
+        <div><div class="n" id="wFixed">0</div><div class="l">已消灭</div></div>
+      </div>
+      <div class="row" id="wFilter" style="margin-bottom:12px"></div>
+      <div class="actions" style="margin:0 0 12px">
+        <button class="btn" id="btnWReview">复习待复习</button>
+        <button class="btn ghost" id="btnWAll">全部错题</button>
+      </div>
+      <div class="card" id="wListCard"><div id="wList"></div></div>
     </div>
-    <div class="row" id="wFilter" style="margin-bottom:12px"></div>
-    <div class="actions" style="margin:0 0 12px">
-      <button class="btn" id="btnWReview">复习待复习</button>
-      <button class="btn ghost" id="btnWAll">全部错题</button>
+    <div id="favPanel" class="hide">
+      <div class="stat" style="margin-bottom:12px">
+        <div><div class="n" id="fTotal">0</div><div class="l">收藏总数</div></div>
+        <div><div class="n" id="fDone">0</div><div class="l">做过</div></div>
+        <div><div class="n" id="fMaster">0</div><div class="l">已掌握</div></div>
+      </div>
+      <div class="row" id="fFilter" style="margin-bottom:12px"></div>
+      <div class="actions" style="margin:0 0 12px">
+        <button class="btn" id="btnFavStart">刷收藏题</button>
+      </div>
+      <div class="card"><div id="fList"></div></div>
     </div>
-    <div class="card" id="wListCard"><div id="wList"></div></div>
   </section>
 
   <!-- 考试 -->
@@ -330,6 +350,11 @@ nav button.on{color:var(--pri);font-weight:600}
       <div class="tiny" style="margin-top:6px">只在答题、背诵、考试时计时；30 秒没操作自动暂停，锁屏不计。</div>
     </div>
     <div class="card"><h3>连续打卡</h3><div id="mStreak" class="muted" style="font-size:13.5px"></div></div>
+    <div class="card">
+      <h3>我的收藏</h3>
+      <div id="mFav" class="muted" style="font-size:13.5px"></div>
+      <div class="actions"><button class="btn soft" id="btnGoFav">打开收藏夹</button></div>
+    </div>
     <div class="card"><h3>各科掌握度</h3><div id="mBars"></div></div>
     <div class="card"><h3>近 7 天</h3><div id="mWeek"></div></div>
     <div class="card"><h3>薄弱单元</h3><div id="mWeak"></div></div>
@@ -341,8 +366,6 @@ nav button.on{color:var(--pri);font-weight:600}
       <div class="row" id="mSize"></div>
       <div class="sec">每日目标</div>
       <div class="row" id="mGoal"></div>
-      <div class="sec">答对后</div>
-      <div class="row" id="mAuto"></div>
       <div class="actions">
         <button class="btn soft" id="btnExport">导出进度</button>
         <button class="btn soft" id="btnImport">导入进度</button>

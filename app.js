@@ -14,11 +14,11 @@
   var DEF = {
     rec: {}, fav: {}, flag: {}, rc: {}, days: {}, time: {}, exams: [],
     set: {
-      theme: 'auto', fs: 16, goal: 30, auto: 1,
+      theme: 'auto', fs: 16, goal: 30,
       subj: '', book: '', unit: 0, mode: 'seq', pos: {},
       rKind: 'tpl', rSubj: '', rBook: '', rOnly: 0,
       eSubj: '', eBook: '', ePreset: 'q20',
-      wSubj: ''
+      wSubj: '', wTab: 'wrong', fSubj: ''
     }
   };
   var ST = JSON.parse(JSON.stringify(DEF));
@@ -81,7 +81,7 @@
   }
 
   /* ---------------- 视图 ---------------- */
-  var TITLES = { practice: '小四门刷题', quiz: '答题', recite: '背诵', wrong: '错题本', exam: '模拟考试', examrun: '考试中', result: '结果', me: '我的', search: '搜索题库' };
+  var TITLES = { practice: '小四门刷题', quiz: '答题', recite: '背诵', wrong: '错题 · 收藏', exam: '模拟考试', examrun: '考试中', result: '结果', me: '我的', search: '搜索题库' };
   var TRACKED = { quiz: 1, recite: 1, examrun: 1 };
   function showView(name, tab) {
     document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('on'); });
@@ -250,6 +250,21 @@
   /* ---------------- 答题会话 ---------------- */
   var Q = { ids: [], i: 0, sel: -1, graded: false, right: 0, done: 0, title: '', noPos: false };
 
+  function paintFav() {
+    var id = Q.ids[Q.i], on = !!ST.fav[id];
+    var b = $('#btnFav');
+    if (!b) return;
+    b.innerHTML = '<span class="st">' + (on ? '★' : '☆') + '</span><span>' + (on ? '已收藏' : '收藏') + '</span>';
+    b.classList.toggle('on', on);
+  }
+  function paintFlag() {
+    var id = Q.ids[Q.i], on = !!ST.flag[id];
+    var b = $('#btnFlag');
+    if (!b) return;
+    b.textContent = on ? '⚑' : '⚐';
+    b.classList.toggle('on', on);
+  }
+
   function startSession(ids, title, startAt, noPos) {
     if (!ids.length) { toast('这个范围还没有题目'); return; }
     var s = Math.max(0, Math.min(startAt || 0, ids.length - 1));
@@ -266,10 +281,7 @@
     $('#qBar').style.width = ((Q.i + 1) / Q.ids.length * 100) + '%';
     $('#qIdx').textContent = (Q.i + 1) + ' / ' + Q.ids.length;
     $('#qSubj').innerHTML = '<span style="color:' + subjColor(q._u.s) + '">' + esc(subjName(q._u.s)) + '</span> · ' + esc(q._u.n);
-    $('#btnFav').textContent = ST.fav[q.i] ? '★' : '☆';
-    $('#btnFav').classList.toggle('on', !!ST.fav[q.i]);
-    $('#btnFlag').textContent = ST.flag[q.i] ? '⚑' : '⚐';
-    $('#btnFlag').classList.toggle('on', !!ST.flag[q.i]);
+    paintFav(); paintFlag();
     $('#qStem').textContent = q.t;
 
     var fig = $('#qFig');
@@ -306,10 +318,8 @@
     fb.className = 'fb ' + (ok ? 'ok' : 'no');
     fb.innerHTML = '<div class="ttl">' + (ok ? '答对了' : '答错了 · 正确答案 ' + 'ABCD'[q.a]) + '</div>' +
       '<div class="ana">' + esc(q.e || '暂无解析') + '</div>' +
-      (q.p && q.p.length ? '<div class="ana tiny" style="color:var(--ink3)">知识点：' + q.p.map(function (i) { return esc(KPS[i]); }).join(' / ') + '</div>' : '');
-    if (ST.set.auto && ok) {
-      setTimeout(function () { if (Q.graded && byId[Q.ids[Q.i]] === q) nextQ(); }, 820);
-    }
+      (q.p && q.p.length ? '<div class="ana tiny" style="color:var(--ink3)">知识点：' + q.p.map(function (i) { return esc(KPS[i]); }).join(' / ') + '</div>' : '') +
+      '<div class="ana tiny" style="color:var(--ink3);margin-top:8px">看完解析，点下面的「' + (Q.i >= Q.ids.length - 1 ? '完成' : '下一题') + '」继续</div>';
   }
 
   function record(q, ok, noPos) {
@@ -361,7 +371,7 @@
     renderFilters();
   }
 
-  /* ---------------- 错题本 ---------------- */
+  /* ---------------- 错题本 · 收藏夹 ---------------- */
   function wrongItems(dueOnly, subj) {
     var out = [], now = Date.now();
     QS.forEach(function (q) {
@@ -375,7 +385,25 @@
     return out;
   }
 
+  function favIds(subj) {
+    var out = [];
+    QS.forEach(function (q) {
+      if (!ST.fav[q.i]) return;
+      if (subj && q._u.s !== subj) return;
+      out.push(q.i);
+    });
+    return out;
+  }
+
   function renderWrong() {
+    var s = ST.set;
+    var favN = Object.keys(ST.fav).length;
+    chipRow($('#wTabs'), [{ v: 'wrong', t: '错题本' }, { v: 'fav', t: '收藏夹' + (favN ? ' · ' + favN : '') }], s.wTab,
+      function (v) { s.wTab = v; save(); renderWrong(); });
+    $('#wPanel').classList.toggle('hide', s.wTab !== 'wrong');
+    $('#favPanel').classList.toggle('hide', s.wTab !== 'fav');
+    if (s.wTab === 'fav') { renderFav(); return; }
+
     var all = wrongItems(false, ST.set.wSubj);
     var due = wrongItems(true, ST.set.wSubj);
     var fixed = QS.filter(function (q) { var r = ST.rec[q.i]; return r && r.w && r.st >= 2; }).length;
@@ -397,6 +425,40 @@
         esc(subjName(x.q._u.s)) + ' · ' + esc(x.q._u.n.slice(0, 12)) + ' · 错 ' + x.r.w + ' 次' + (overdue ? ' · 该复习了' : '') +
         '</div></div><div class="go">做 ›</div>';
       it.onclick = function () { startSession([x.q.i], '错题重做', 0, true); };
+      list.appendChild(it);
+    });
+  }
+
+  function renderFav() {
+    var s = ST.set;
+    var ids = favIds(s.fSubj), all = favIds('');
+    var done = 0, master = 0;
+    ids.forEach(function (id) {
+      var r = ST.rec[id];
+      if (r && (r.r + r.w) > 0) done++;
+      if (r && r.st >= 2) master++;
+    });
+    $('#fTotal').textContent = all.length;
+    $('#fDone').textContent = done;
+    $('#fMaster').textContent = master;
+
+    var items = [{ v: '', t: '全部' }].concat(SUBS.map(function (x) { return { v: x.k, t: x.n }; }));
+    chipRow($('#fFilter'), items, s.fSubj, function (v) { s.fSubj = v; save(); renderFav(); });
+
+    var list = $('#fList'); list.innerHTML = '';
+    if (!ids.length) {
+      list.innerHTML = '<div class="empty">' + (all.length ? '这一科还没有收藏的题' : '还没有收藏。答题时点右上角「☆ 收藏」，题就收到这里') + '</div>';
+      return;
+    }
+    ids.slice(0, 120).forEach(function (id, idx) {
+      var q = byId[id], r = ST.rec[id] || {};
+      var it = el('div', 'item');
+      it.innerHTML = '<div class="no">' + (idx + 1) + '</div>' +
+        '<div class="txt">' + esc(q.t.slice(0, 46) + (q.t.length > 46 ? '…' : '')) +
+        '<div class="tiny" style="margin-top:3px">' + esc(subjName(q._u.s)) + ' · ' + esc(q._u.n.slice(0, 12)) +
+        (r.st >= 2 ? ' · <span style="color:var(--ok)">已掌握</span>' : (r.w ? ' · <span style="color:var(--bad)">做错过</span>' : '')) +
+        '</div></div><div class="go">做 ›</div>';
+      it.onclick = function () { startSession([id], '收藏题', 0, true); };
       list.appendChild(it);
     });
   }
@@ -782,6 +844,11 @@
 
     $('#mStreak').innerHTML = '已连续打卡 <b>' + streak() + '</b> 天　·　今日目标 ' + (ST.set.goal || 30) + ' 分钟';
 
+    var favN = Object.keys(ST.fav).length;
+    $('#mFav').innerHTML = favN
+      ? '已收藏 <b>' + favN + '</b> 道题，可以逐题重做，也可以整组刷。'
+      : '答题时点右上角「☆ 收藏」，题会收到「错题 → 收藏夹」里。';
+
     var bars = SUBS.map(function (x) {
       var qs = QS.filter(function (q) { return q._u.s === x.k; });
       var done = qs.filter(function (q) { return practiced(q.i); }).length;
@@ -831,8 +898,6 @@
       function (v) { ST.set.fs = v; save(); applyTheme(); renderMe(); });
     chipRow($('#mGoal'), [{ v: 20, t: '20 分钟' }, { v: 30, t: '30 分钟' }, { v: 45, t: '45 分钟' }], ST.set.goal,
       function (v) { ST.set.goal = v; save(); renderMe(); });
-    chipRow($('#mAuto'), [{ v: 1, t: '自动跳下一题' }, { v: 0, t: '手动点' }], ST.set.auto,
-      function (v) { ST.set.auto = v; save(); renderMe(); });
 
     // 标记
     var flags = Object.keys(ST.flag);
@@ -966,13 +1031,15 @@
     $('#btnFav').onclick = function () {
       var id = Q.ids[Q.i];
       if (ST.fav[id]) delete ST.fav[id]; else ST.fav[id] = 1;
-      save(); renderQ();
-      toast(ST.fav[id] ? '已收藏' : '取消收藏');
+      save();
+      paintFav();
+      toast(ST.fav[id] ? '已收藏，在「错题 → 收藏夹」里看' : '已取消收藏');
     };
     $('#btnFlag').onclick = function () {
       var id = Q.ids[Q.i];
       if (ST.flag[id]) delete ST.flag[id]; else ST.flag[id] = Date.now();
-      save(); renderQ();
+      save();
+      paintFlag();
       toast(ST.flag[id] ? '已标记，可在「我的」里查看' : '取消标记');
     };
 
@@ -988,6 +1055,14 @@
       if (!l.length) { toast('错题本是空的'); return; }
       startSession(l.map(function (x) { return x.q.i; }), '全部错题', 0, true);
     };
+
+    $('#btnFavStart').onclick = function () {
+      var ids = favIds(ST.set.fSubj);
+      if (!ids.length) { toast('还没有收藏的题'); return; }
+      var fresh = ids.filter(function (id) { return !practiced(id); });
+      startSession(fresh.length ? fresh.concat(ids.filter(function (id) { return practiced(id); })) : ids, '收藏题', 0, true);
+    };
+    $('#btnGoFav').onclick = function () { ST.set.wTab = 'fav'; save(); showView('wrong', 'wrong'); renderWrong(); };
 
     $('#btnExamStart').onclick = startExam;
     $('#eNext').onclick = function () { if (E.i < E.ids.length - 1) { E.i++; renderExamQ(); } else { submitExam(false); } };
