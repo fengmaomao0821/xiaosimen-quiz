@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="小四门">
+<meta name="theme-color" content="#2E5A6B">
+<meta name="robots" content="noindex,nofollow">
+<title>小四门刷题</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+:root{
+  --bg:#F5F3EE; --card:#FFFFFF; --ink:#20262B; --ink2:#5E6873; --ink3:#8B949E;
+  --line:#E7E3DA; --pri:#2E5A6B; --pri2:#3E7C90; --accent:#C8862A;
+  --ok:#2C7A4B; --okbg:#E9F4EC; --bad:#BF3B31; --badbg:#FBECEA; --fav:#D9A227;
+  --geo:#2E7D6F; --his:#A24B32; --bio:#4A7A2B; --pol:#3A5EA8;
+  --fs:16px; --r:14px;
+}
+html[data-theme="dark"]{
+  --bg:#121619; --card:#1A2126; --ink:#E8EDF1; --ink2:#9AA7B2; --ink3:#6F7B85;
+  --line:#2A343B; --pri:#4E93A8; --pri2:#5FA9BF; --accent:#DDA045;
+  --ok:#4CC38A; --okbg:#12301F; --bad:#F2726B; --badbg:#331816; --fav:#F0B625;
+  --geo:#4FB3A1; --his:#D07A5C; --bio:#7FB84F; --pol:#7A9BE0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:var(--bg);color:var(--ink);font-size:var(--fs);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+  line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  overscroll-behavior-y:none;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;border:none;background:none;padding:0;cursor:pointer}
+input,select{font-family:inherit;font-size:inherit;color:inherit}
+.hide{display:none!important}
+
+header{
+  position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);
+  padding:calc(env(safe-area-inset-top) + 9px) 16px 9px;display:flex;align-items:center;gap:10px;
+}
+header .ttl{font-size:17px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .badge{font-size:12px;color:var(--ink2);background:var(--bg);border-radius:20px;padding:3px 10px;white-space:nowrap}
+header .badge:empty{display:none}
+header .ibtn{width:34px;height:34px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);color:var(--pri)}
+
+main{padding:12px 14px calc(env(safe-area-inset-bottom) + 80px)}
+.view{display:none}
+.view.on{display:block}
+
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.card h3{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink2);letter-spacing:.3px}
+.row{display:flex;gap:7px;flex-wrap:wrap}
+.row:empty{display:none}
+.muted{color:var(--ink2);font-size:13px}
+.tiny{font-size:12px;color:var(--ink3);line-height:1.6}
+.sec{margin:14px 0 8px;font-size:12px;color:var(--ink3);letter-spacing:.4px}
+.sec:first-child{margin-top:0}
+
+.chip{
+  padding:7px 13px;border-radius:20px;background:var(--bg);border:1px solid transparent;
+  font-size:14px;color:var(--ink2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  transition:background-color .12s,color .12s,border-color .12s;
+}
+.chip.on{background:var(--pri);color:#fff;font-weight:600}
+.chip.sm{padding:5px 10px;font-size:13px}
+.chip.unit{max-width:62vw}
+.chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;
+  padding:13px;border-radius:12px;background:var(--pri);color:#fff;font-weight:600;font-size:16px;
+  transition:opacity .12s;
+}
+.btn:active{opacity:.85}
+.btn.ghost{background:var(--card);color:var(--pri);border:1px solid var(--pri)}
+.btn.soft{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.danger{background:var(--badbg);color:var(--bad);border:1px solid var(--bad)}
+.btn[disabled]{opacity:.45}
+
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  background:var(--card);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+nav button{flex:1;min-width:0;padding:7px 0 8px;display:flex;flex-direction:column;align-items:center;gap:1px;
+  color:var(--ink3);font-size:11px;letter-spacing:.2px}
+nav button .ic{font-size:19px;line-height:1.25}
+nav button.on{color:var(--pri);font-weight:600}
+
+/* 题目 */
+.qbar{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 10px}
+.qbar i{display:block;height:100%;background:var(--pri);border-radius:3px;transition:width .25s}
+.qmeta{display:flex;align-items:center;gap:8px;margin-bottom:4px;overflow:hidden}
+.qmeta .tag{font-size:11.5px;padding:2px 8px;border-radius:6px;background:var(--bg);color:var(--ink2);white-space:nowrap;flex:none}
+.qmeta .tag.subj{background:transparent;padding:0 2px;font-weight:600;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.qmeta .sp{flex:1}
+.qmeta .mini{font-size:12px;color:var(--ink3);padding:4px 8px;border-radius:8px;background:var(--bg);white-space:nowrap}
+.qmeta .mini.on{color:var(--fav)}
+.timer{font-variant-numeric:tabular-nums;color:var(--pri);font-weight:600;font-size:12.5px}
+.stem{font-size:calc(var(--fs) + .5px);line-height:1.72;margin:8px 0 12px;word-break:break-word;font-weight:500}
+.fig{margin:0 0 14px;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.fig svg{display:block;width:100%;height:auto;max-height:44vh}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;padding:12px 13px;border-radius:12px;min-height:48px;
+  background:var(--card);border:1.5px solid var(--line);text-align:left;width:100%;transition:.12s;
+}
+.opt .k{flex:none;width:23px;height:23px;border-radius:50%;border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--ink3);margin-top:1px}
+.opt .v{flex:1;font-size:15px;line-height:1.55;word-break:break-word}
+.opt.sel{border-color:var(--pri);background:var(--bg)}
+.opt.sel .k{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.6}
+.fb{margin-top:12px;padding:12px;border-radius:12px;font-size:14px;line-height:1.7}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--badbg);color:var(--bad)}
+.fb .ttl{font-weight:700;font-size:15px;margin-bottom:4px}
+.fb .ana{color:var(--ink);margin-top:6px;font-size:13.5px;line-height:1.75;word-break:break-word}
+.fb .ana b{color:var(--ok)}
+.actions{display:flex;gap:10px;margin-top:14px}
+.actions .btn{padding:12px}
+
+.stat{display:flex;gap:10px}
+.stat > div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 8px;text-align:center}
+.stat .n{font-size:21px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .l{font-size:11px;color:var(--ink2);margin-top:2px}
+
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0}
+.bar .nm{width:86px;font-size:12.5px;color:var(--ink2);flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{flex:1;height:7px;background:var(--line);border-radius:5px;overflow:hidden;min-width:0}
+.bar .tr i{display:block;height:100%;border-radius:5px;background:var(--pri)}
+.bar .pc{width:42px;text-align:right;font-size:11.5px;color:var(--ink2);flex:none;font-variant-numeric:tabular-nums}
+
+.item{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.item:last-child{border-bottom:none}
+.item .txt{flex:1;min-width:0;font-size:14px;line-height:1.55;word-break:break-word}
+.item .no{flex:none;width:22px;height:22px;border-radius:6px;background:var(--bg);color:var(--ink2);
+  font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.item .go{flex:none;font-size:12px;color:var(--ink3);padding-top:3px}
+
+.flash{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:200px}
+.flash .ftop{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.flash .fq{font-size:15.5px;line-height:1.7;font-weight:500;word-break:break-word}
+.flash .ans{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.flash .blk{font-size:14.5px;line-height:1.8;margin-bottom:8px;word-break:break-word}
+.flash .blk b{color:var(--pri);font-weight:600}
+.flash table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 10px}
+.flash table th,.flash table td{border:1px solid var(--line);padding:6px 7px;text-align:left;line-height:1.55;vertical-align:top}
+.flash table th{background:var(--bg);font-weight:600;color:var(--ink2)}
+.klabel{font-size:12px;color:var(--ink3);margin:10px 0 3px;letter-spacing:.3px}
+.kbox{background:var(--bg);border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.72;word-break:break-word}
+.kbox.mn{color:var(--accent)}
+
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px}
+.sheet b{height:38px;border-radius:9px;background:var(--bg);border:1px solid var(--line);display:flex;
+  align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--ink2)}
+.sheet b.done{background:var(--pri);color:#fff;border-color:var(--pri)}
+.sheet b.cur{outline:2px solid var(--accent);outline-offset:1px}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%) translateY(8px);
+  background:rgba(24,29,34,.92);color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;z-index:99;
+  opacity:0;pointer-events:none;transition:.2s;max-width:82vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:60;display:none}
+.mask.on{display:block}
+.sheetbox{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--card);border-radius:18px 18px 0 0;
+  padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:74vh;overflow:auto;
+  transform:translateY(100%);transition:.24s}
+.sheetbox.on{transform:translateY(0)}
+
+.empty{text-align:center;color:var(--ink3);font-size:13px;padding:22px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="ttl" id="hTitle">小四门刷题</div>
+  <div class="badge" id="hBadge"></div>
+  <button class="ibtn" id="hSearch" aria-label="搜索">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 L21 21"></path>
+    </svg>
+  </button>
+</header>
+
+<main>
+  <!-- 刷题 -->
+  <section class="view on" id="v-practice">
+    <div class="card">
+      <h3>选择刷题范围</h3>
+      <div class="row" id="fSubj"></div>
+      <div class="sec">年级册次</div>
+      <div class="row" id="fBook"></div>
+      <div class="sec">章节单元</div>
+      <div class="row" id="fUnit"></div>
+      <div class="sec">顺序</div>
+      <div class="row" id="fMode">
+        <button class="chip sm" data-mode="seq">顺序</button>
+        <button class="chip sm" data-mode="rand">随机</button>
+      </div>
+      <p class="tiny" id="poolInfo" style="margin:12px 0 0"></p>
+    </div>
+    <button class="btn" id="btnStart">开始刷题</button>
+    <div class="card hide" id="continueCard" style="margin-top:12px"></div>
+    <div class="card" id="todayCard" style="margin-top:12px"></div>
+  </section>
+
+  <!-- 答题 -->
+  <section class="view" id="v-quiz">
+    <div class="qbar"><i id="qBar" style="width:0%"></i></div>
+    <div class="qmeta">
+      <span class="tag" id="qIdx"></span>
+      <span class="tag subj" id="qSubj"></span>
+      <span class="sp"></span>
+      <span class="timer" id="qTimer" data-sess></span>
+      <button class="mini" id="btnFav">☆</button>
+      <button class="mini" id="btnFlag">⚑</button>
+    </div>
+    <div class="stem" id="qStem"></div>
+    <div class="fig hide" id="qFig"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="fb hide" id="qFb"></div>
+    <div class="actions">
+      <button class="btn soft" id="btnPrev">上一题</button>
+      <button class="btn" id="btnNext">下一题</button>
+    </div>
+    <div class="actions"><button class="btn soft" id="btnExit">结束本轮</button></div>
+  </section>
+
+  <!-- 背诵 -->
+  <section class="view" id="v-recite">
+    <div class="card">
+      <h3>背诵范围</h3>
+      <div class="row" id="rKind">
+        <button class="chip sm" data-kind="tpl">答题模板</button>
+        <button class="chip sm" data-kind="kp">知识点卡</button>
+      </div>
+      <div class="sec">学科</div>
+      <div class="row" id="rSubj"></div>
+      <div class="sec">册次</div>
+      <div class="row" id="rBook"></div>
+      <div class="row" style="margin-top:12px" id="rOpt"></div>
+      <p class="tiny" id="rInfo" style="margin:12px 0 0"></p>
+    </div>
+    <button class="btn" id="btnRecite">开始背诵</button>
+    <div id="reciteArea" class="hide" style="margin-top:14px">
+      <div class="qbar"><i id="rBar" style="width:0%"></i></div>
+      <div class="flash" id="flashCard"></div>
+      <div class="actions" id="rActions"></div>
+    </div>
+  </section>
+
+  <!-- 错题 -->
+  <section class="view" id="v-wrong">
+    <div class="stat" style="margin-bottom:12px">
+      <div><div class="n" id="wTotal">0</div><div class="l">错题总数</div></div>
+      <div><div class="n" id="wDue">0</div><div class="l">今日待复习</div></div>
+      <div><div class="n" id="wFixed">0</div><div class="l">已消灭</div></div>
+    </div>
+    <div class="row" id="wFilter" style="margin-bottom:12px"></div>
+    <div class="actions" style="margin:0 0 12px">
+      <button class="btn" id="btnWReview">复习待复习</button>
+      <button class="btn ghost" id="btnWAll">全部错题</button>
+    </div>
+    <div class="card" id="wListCard"><div id="wList"></div></div>
+  </section>
+
+  <!-- 考试 -->
+  <section class="view" id="v-exam">
+    <div class="card">
+      <h3>模拟考试</h3>
+      <div class="row" id="eSubj"></div>
+      <div class="sec">范围</div>
+      <div class="row" id="eRange"></div>
+      <div class="sec">题量 · 时长</div>
+      <div class="row" id="ePreset"></div>
+      <p class="tiny" id="eInfo" style="margin:12px 0 0"></p>
+    </div>
+    <button class="btn" id="btnExamStart">开始考试</button>
+    <div class="card" id="examHistory" style="margin-top:12px"></div>
+  </section>
+
+  <!-- 考试中 -->
+  <section class="view" id="v-examrun">
+    <div class="qbar"><i id="eBar" style="width:0%"></i></div>
+    <div class="qmeta">
+      <span class="tag" id="eIdx"></span>
+      <span class="tag subj" id="eSubjTag"></span>
+      <span class="sp"></span>
+      <span class="timer" id="eTimer"></span>
+      <button class="mini" id="btnSheet">答题卡</button>
+    </div>
+    <div class="stem" id="eStem"></div>
+    <div class="fig hide" id="eFig"></div>
+    <div class="opts" id="eOpts"></div>
+    <div class="actions">
+      <button class="btn soft" id="ePrev">上一题</button>
+      <button class="btn" id="eNext">下一题</button>
+    </div>
+    <div class="actions"><button class="btn danger" id="eSubmit">交卷</button></div>
+  </section>
+
+  <!-- 成绩 -->
+  <section class="view" id="v-result">
+    <div class="card" id="resCard"></div>
+    <button class="btn ghost" id="btnResList">展开逐题解析</button>
+    <div id="resList" style="margin-top:12px"></div>
+  </section>
+
+  <!-- 我的 -->
+  <section class="view" id="v-me">
+    <div class="stat" style="margin-bottom:12px">
+      <div><div class="n" id="mToday">0</div><div class="l">今日学习(分)</div></div>
+      <div><div class="n" id="mDone">0</div><div class="l">累计做题</div></div>
+      <div><div class="n" id="mAcc">0%</div><div class="l">正确率</div></div>
+    </div>
+    <div class="card">
+      <h3>学习时长</h3>
+      <div id="mTime" class="muted" style="font-size:13.5px"></div>
+      <div class="tiny" style="margin-top:6px">只在答题、背诵、考试时计时；30 秒没操作自动暂停，锁屏不计。</div>
+    </div>
+    <div class="card"><h3>连续打卡</h3><div id="mStreak" class="muted" style="font-size:13.5px"></div></div>
+    <div class="card"><h3>各科掌握度</h3><div id="mBars"></div></div>
+    <div class="card"><h3>近 7 天</h3><div id="mWeek"></div></div>
+    <div class="card"><h3>薄弱单元</h3><div id="mWeak"></div></div>
+    <div class="card">
+      <h3>设置</h3>
+      <div class="sec">主题</div>
+      <div class="row" id="mTheme"></div>
+      <div class="sec">字号</div>
+      <div class="row" id="mSize"></div>
+      <div class="sec">每日目标</div>
+      <div class="row" id="mGoal"></div>
+      <div class="sec">答对后</div>
+      <div class="row" id="mAuto"></div>
+      <div class="actions">
+        <button class="btn soft" id="btnExport">导出进度</button>
+        <button class="btn soft" id="btnImport">导入进度</button>
+      </div>
+      <div class="actions"><button class="btn danger" id="btnReset">清空全部记录</button></div>
+    </div>
+    <div class="card"><h3>我标记的题目</h3><div id="mFlag"></div></div>
+    <div class="card"><h3>题库构成</h3><div id="mSrcs" class="tiny"></div></div>
+  </section>
+
+  <!-- 搜索 -->
+  <section class="view" id="v-search">
+    <div class="card">
+      <input id="sInput" placeholder="输入关键词搜题干或选项" style="width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)">
+    </div>
+    <div id="sList"></div>
+  </section>
+</main>
+
+<nav>
+  <button data-tab="practice" class="on"><span class="ic">✦</span>刷题</button>
+  <button data-tab="recite"><span class="ic">▤</span>背诵</button>
+  <button data-tab="wrong"><span class="ic">✗</span>错题</button>
+  <button data-tab="exam"><span class="ic">◷</span>考试</button>
+  <button data-tab="me"><span class="ic">☰</span>我的</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+<div class="mask" id="mask"></div>
+<div class="sheetbox" id="sheetBox"></div>
+<input type="file" id="fileImport" accept=".json,application/json" class="hide">
+
+<script src="js/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
