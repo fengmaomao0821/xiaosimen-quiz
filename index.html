@@ -229,7 +229,7 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
 <div id="splash">
   <div class="sp">
     <div class="sp-mark">初中小四门</div>
-    <div class="sp-title">初中小四门刷题<em id="spVer">v9</em></div>
+    <div class="sp-title">初中小四门刷题<em id="spVer">v10</em></div>
     <div class="sp-sub">地理 · 历史 · 生物 · 道法</div>
     <div class="sp-bar"><i id="spBar"></i></div>
     <div class="sp-pct"><span id="spPct">0</span>%</div>
@@ -239,6 +239,11 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
 </div>
 
 <header>
+  <button class="ibtn hide" id="hBack" aria-label="返回">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 5 L8 12 L15 19"></path>
+    </svg>
+  </button>
   <div class="ttl" id="hTitle">小四门刷题</div>
   <div class="badge" id="hBadge"></div>
   <button class="ibtn" id="hSearch" aria-label="搜索">
@@ -312,6 +317,7 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
       <div class="qbar"><i id="rBar" style="width:0%"></i></div>
       <div class="flash" id="flashCard"></div>
       <div class="actions" id="rActions"></div>
+      <div class="actions" style="margin-top:12px"><button class="btn ghost" id="btnReciteExit">结束背诵</button></div>
     </div>
   </section>
 
@@ -488,9 +494,9 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
   requestAnimationFrame(function () {
     requestAnimationFrame(function () {
       window.SPLASH.set(18);
-      load('js/data.js?v=9', function () {
+      load('js/data.js?v=10', function () {
         window.SPLASH.set(58);
-        load('app.js?v=9');
+        load('app.js?v=10');
       });
     });
   });

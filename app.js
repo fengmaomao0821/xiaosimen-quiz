@@ -6,9 +6,10 @@
   var QS = QB.qs || [], UNITS = QB.units || [], SUBS = QB.subjects || [], KPS = QB.kps || [], TPL = QB.tpl || [];
   var SUBJ = {}; SUBS.forEach(function (s) { SUBJ[s.k] = s; });
   var byId = {}; QS.forEach(function (q) { q._u = UNITS[q.u]; byId[q.i] = q; });
+  var BY_U = {}; QS.forEach(function (q) { (BY_U[q.u] = BY_U[q.u] || []).push(q); });
   var DAY = 86400000;
-  var APP_VER = 'v9';
-  var APP_TIME = '2026-12-05 00:51:08';
+  var APP_VER = 'v10';
+  var APP_TIME = '2026-12-05 01:05:36';
   var CACHE_NAME = 'xsm-' + APP_VER;
   var KEY = 'xsm.v1';
   var GRADE_CN = { 7: '七', 8: '八', 9: '九' };
@@ -88,17 +89,58 @@
   /* ---------------- 视图 ---------------- */
   var TITLES = { practice: '小四门刷题', quiz: '答题', recite: '背诵', wrong: '错题 · 收藏', exam: '模拟考试', examrun: '考试中', result: '结果', me: '我的', search: '搜索题库' };
   var TRACKED = { quiz: 1, recite: 1, examrun: 1 };
+  var ROOTS = { practice: 1, recite: 1, wrong: 1, exam: 1, me: 1 };
+  var CUR = 'practice', RET = 'practice', PUSHED = false;
+
   function showView(name, tab) {
+    if (name !== CUR) {
+      if (!ROOTS[name] && !PUSHED) {
+        if (ROOTS[CUR]) RET = CUR;
+        try { history.pushState({ xsm: name }, ''); PUSHED = true; } catch (e) { }
+      } else if (!ROOTS[CUR] && ROOTS[name] && PUSHED) {
+        // 从答题/搜索等页面直接点底部 tab 离开，把多压的历史条目收回
+        PUSHED = false;
+        try { history.back(); } catch (e) { }
+      }
+      CUR = name;
+    }
     document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('on'); });
     var v = document.getElementById('v-' + name);
     if (v) v.classList.add('on');
     document.querySelectorAll('nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === (tab || name)); });
     $('#hTitle').textContent = TITLES[name] || '小四门刷题';
+    var hb = $('#hBack');
+    if (hb) hb.classList.toggle('hide', !!ROOTS[name]);
     TIME.on = !!TRACKED[name];
     if (!TIME.on) { TIME.sec = 0; TIME.paused = false; }
     if (name !== 'quiz') $('#hBadge').textContent = '';
     window.scrollTo(0, 0);
   }
+
+  /* 从非根视图回到它所属的 tab 根视图 */
+  function backToRoot() {
+    var v = CUR;
+    if (v === 'quiz') { exitQuiz(); return; }
+    if (v === 'examrun') {
+      if (!E) { showView('exam', 'exam'); renderExam(); return; }
+      if (!confirm('结束考试并交卷？')) return;
+      submitExam(true);
+      return;
+    }
+    var target = (RET && ROOTS[RET]) ? RET : 'practice';
+    showView(target, target);
+    if (target === 'practice') renderFilters();
+    else if (target === 'recite') renderRecite();
+    else if (target === 'wrong') renderWrong();
+    else if (target === 'exam') renderExam();
+    else if (target === 'me') renderMe();
+  }
+
+  window.addEventListener('popstate', function () {
+    if (!PUSHED) return;          // 已经在根视图，交给浏览器自己处理
+    PUSHED = false;
+    backToRoot();
+  });
 
   /* ---------------- 智能计时 ---------------- */
   var TIME = { on: false, last: 0, sec: 0, paused: false };
@@ -397,6 +439,12 @@
     if (Q.i === 0) return;
     Q.i--; Q.sel = -1; Q.graded = false;
     renderQ(); window.scrollTo(0, 0);
+  }
+
+  function exitQuiz() {
+    if (!Q.ids.length) { showView('practice', 'practice'); renderFilters(); return; }
+    if (Q.done === 0) { showView('practice', 'practice'); renderFilters(); return; }
+    finishSession(false);
   }
 
   function finishSession(complete) {
@@ -740,6 +788,11 @@
   ];
   var E = null, eTick = null;
 
+  function presetOf(k) {
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].k === k) return PRESETS[i];
+    return PRESETS[0];
+  }
+
   function examPool() {
     var s = ST.set;
     return QS.filter(function (q) {
@@ -760,7 +813,7 @@
     chipRow($('#ePreset'), PRESETS.map(function (p) { return { v: p.k, t: p.t }; }), s.ePreset, function (v) { s.ePreset = v; save(); renderExam(); });
 
     var p = examPool();
-    var cfg = PRESETS.filter(function (x) { return x.k === s.ePreset; })[0];
+    var cfg = presetOf(s.ePreset);
     $('#eInfo').textContent = '题库范围 ' + p.length + ' 题，本场出 ' + Math.min(cfg.n, p.length) + ' 题，限时 ' + cfg.min + ' 分钟';
 
     var hist = ST.exams.slice(-8).reverse();
@@ -794,7 +847,7 @@
   function startExam() {
     var s = ST.set;
     var p = examPool();
-    var cfg = PRESETS.filter(function (x) { return x.k === s.ePreset; })[0];
+    var cfg = presetOf(s.ePreset);
     if (!p.length) { toast('这个范围还没有题目'); return; }
     var n = Math.min(cfg.n, p.length);
     var label = (s.eSubj ? subjName(s.eSubj) : '四科') + (s.eBook ? ' · ' + s.eBook : '');
@@ -974,8 +1027,8 @@
 
     // 薄弱单元
     var rows = [];
-    UNITS.forEach(function (u) {
-      var qs = QS.filter(function (q) { return q.u === UNITS.indexOf(u); });
+    UNITS.forEach(function (u, ui) {
+      var qs = BY_U[ui] || [];
       var done = 0, right = 0;
       qs.forEach(function (q) { var r = ST.rec[q.i]; if (r) { done += r.r + r.w; right += r.r; } });
       if (done >= 3) rows.push({ u: u, acc: right / done, done: done });
@@ -1135,9 +1188,10 @@
 
     $('#btnNext').onclick = nextQ;
     $('#btnPrev').onclick = prevQ;
-    $('#btnExit').onclick = function () {
-      if (Q.done === 0) { showView('practice', 'practice'); renderFilters(); return; }
-      finishSession(false);
+    $('#btnExit').onclick = exitQuiz;
+    if ($('#hBack')) $('#hBack').onclick = function () {
+      if (PUSHED) { PUSHED = false; try { history.back(); } catch (e) { } }
+      backToRoot();
     };
     $('#btnFav').onclick = function () {
       var id = Q.ids[Q.i];
@@ -1155,6 +1209,11 @@
     };
 
     $('#btnRecite').onclick = startRecite;
+    if ($('#btnReciteExit')) $('#btnReciteExit').onclick = function () {
+      $('#reciteArea').classList.add('hide');
+      window.scrollTo(0, 0);
+      toast('已结束这轮背诵');
+    };
 
     $('#btnWReview').onclick = function () {
       var l = wrongItems(true, ST.set.wSubj);
