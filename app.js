@@ -8,8 +8,8 @@
   var byId = {}; QS.forEach(function (q) { q._u = UNITS[q.u]; byId[q.i] = q; });
   var BY_U = {}; QS.forEach(function (q) { (BY_U[q.u] = BY_U[q.u] || []).push(q); });
   var DAY = 86400000;
-  var APP_VER = 'v11';
-  var APP_TIME = '2026-12-05 01:33:19';
+  var APP_VER = 'v12';
+  var APP_TIME = '2026-12-05 01:44:26';
   var CACHE_NAME = 'xsm-' + APP_VER;
   var KEY = 'xsm.v1';
   var GRADE_CN = { 7: '七', 8: '八', 9: '九' };
@@ -81,7 +81,12 @@
   function applyTheme() {
     var m = ST.set.theme, dark = m === 'dark' || (m === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    document.documentElement.style.setProperty('--fs', ST.set.fs + 'px');
+    var FS_STEPS = [15, 16, 19, 22], fs = +ST.set.fs || 16;
+    if (FS_STEPS.indexOf(fs) < 0) {
+      fs = FS_STEPS.reduce(function (a, b) { return Math.abs(b - fs) < Math.abs(a - fs) ? b : a; }, 16);
+      ST.set.fs = fs;
+    }
+    document.documentElement.style.setProperty('--fs', fs + 'px');
     var meta = document.querySelector('meta[name=theme-color]');
     if (meta) meta.setAttribute('content', dark ? '#121619' : '#2E5A6B');
   }
@@ -1162,8 +1167,12 @@
     // 设置
     chipRow($('#mTheme'), [{ v: 'auto', t: '跟随系统' }, { v: 'light', t: '浅色' }, { v: 'dark', t: '深色' }], ST.set.theme,
       function (v) { ST.set.theme = v; save(); applyTheme(); renderMe(); });
-    chipRow($('#mSize'), [{ v: 15, t: '小字' }, { v: 16, t: '标准' }, { v: 18, t: '大字' }], ST.set.fs,
+    chipRow($('#mSize'), [{ v: 15, t: '小' }, { v: 16, t: '标准' }, { v: 19, t: '大' }, { v: 22, t: '特大' }], ST.set.fs,
       function (v) { ST.set.fs = v; save(); applyTheme(); renderMe(); });
+    if ($('#mSizeDemo')) {
+      $('#mSizeDemo').innerHTML = '<div class="stem" style="margin:8px 0 0">示例：地球自转产生了昼夜交替。</div>' +
+        '<div class="tiny" style="margin-top:4px">上面这行和答题页的题干一样大，选项、解析会按同样比例缩放</div>';
+    }
     chipRow($('#mGoal'), [{ v: 20, t: '20 分钟' }, { v: 30, t: '30 分钟' }, { v: 45, t: '45 分钟' }], ST.set.goal,
       function (v) { ST.set.goal = v; save(); renderMe(); });
 

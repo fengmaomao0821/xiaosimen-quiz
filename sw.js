@@ -1,10 +1,10 @@
 /* 小四门刷题 · 离线缓存 */
-var CACHE = 'xsm-v11';
+var CACHE = 'xsm-v12';
 var ASSETS = [
   './',
   './index.html',
-  './app.js?v=11',
-  './js/data.js?v=11',
+  './app.js?v=12',
+  './js/data.js?v=12',
   './manifest.json',
   './icons/icon-180.png',
   './icons/icon-192.png',

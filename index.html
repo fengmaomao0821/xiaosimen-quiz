@@ -110,14 +110,14 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
 .favpill:active{opacity:.8}
 .qa{padding:12px 0;border-bottom:1px solid var(--line)}
 .qa:last-child{border-bottom:none;padding-bottom:2px}
-.qa .q{font-size:14.5px;line-height:1.72;word-break:break-word}
-.qa .a{margin-top:7px;font-size:14.5px;line-height:1.72;color:var(--ok);font-weight:600;word-break:break-word}
+.qa .q{font-size:calc(var(--fs)*.91);line-height:1.72;word-break:break-word}
+.qa .a{margin-top:7px;font-size:calc(var(--fs)*.91);line-height:1.72;color:var(--ok);font-weight:600;word-break:break-word}
 .qa .lb{display:inline-block;font-size:11px;padding:1px 6px;border-radius:5px;background:var(--bg);color:var(--ink3);margin-right:6px;font-weight:400;vertical-align:1px}
 .ansbtn{display:inline-flex;align-items:center;gap:4px;margin-top:9px;padding:6px 13px;border-radius:9px;
   font-size:12.5px;background:var(--bg);color:var(--pri);border:1px solid var(--line);font-weight:500}
 .ansbtn:active{opacity:.8}
 .timer{font-variant-numeric:tabular-nums;color:var(--pri);font-weight:600;font-size:12.5px}
-.stem{font-size:calc(var(--fs) + .5px);line-height:1.72;margin:8px 0 12px;word-break:break-word;font-weight:500}
+.stem{font-size:calc(var(--fs)*1.03);line-height:1.72;margin:8px 0 12px;word-break:break-word;font-weight:500}
 .fig{margin:0 0 14px;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line);overflow:hidden}
 .fig svg{display:block;width:100%;height:auto;max-height:44vh}
 .fig img{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain;margin:0 auto;border-radius:8px}
@@ -129,7 +129,7 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
 }
 .opt .k{flex:none;width:23px;height:23px;border-radius:50%;border:1.5px solid var(--line);
   display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--ink3);margin-top:1px}
-.opt .v{flex:1;font-size:15px;line-height:1.55;word-break:break-word}
+.opt .v{flex:1;font-size:calc(var(--fs)*.94);line-height:1.55;word-break:break-word}
 .opt.sel{border-color:var(--pri);background:var(--bg)}
 .opt.sel .k{background:var(--pri);border-color:var(--pri);color:#fff}
 .opt.right{border-color:var(--ok);background:var(--okbg)}
@@ -137,11 +137,11 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
 .opt.wrong{border-color:var(--bad);background:var(--badbg)}
 .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
 .opt.dim{opacity:.6}
-.fb{margin-top:12px;padding:12px;border-radius:12px;font-size:14px;line-height:1.7}
+.fb{margin-top:12px;padding:12px;border-radius:12px;font-size:calc(var(--fs)*.88);line-height:1.7}
 .fb.ok{background:var(--okbg);color:var(--ok)}
 .fb.no{background:var(--badbg);color:var(--bad)}
-.fb .ttl{font-weight:700;font-size:15px;margin-bottom:4px}
-.fb .ana{color:var(--ink);margin-top:6px;font-size:13.5px;line-height:1.75;word-break:break-word}
+.fb .ttl{font-weight:700;font-size:calc(var(--fs)*.94);margin-bottom:4px}
+.fb .ana{color:var(--ink);margin-top:6px;font-size:calc(var(--fs)*.85);line-height:1.75;word-break:break-word}
 .fb .ana b{color:var(--ok)}
 .actions{display:flex;gap:10px;margin-top:14px}
 .actions .btn{padding:12px}
@@ -166,15 +166,15 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
 
 .flash{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:200px}
 .flash .ftop{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.flash .fq{font-size:15.5px;line-height:1.7;font-weight:500;word-break:break-word}
+.flash .fq{font-size:calc(var(--fs)*.97);line-height:1.7;font-weight:500;word-break:break-word}
 .flash .ans{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
-.flash .blk{font-size:14.5px;line-height:1.8;margin-bottom:8px;word-break:break-word}
+.flash .blk{font-size:calc(var(--fs)*.91);line-height:1.8;margin-bottom:8px;word-break:break-word}
 .flash .blk b{color:var(--pri);font-weight:600}
-.flash table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 10px}
+.flash table{width:100%;border-collapse:collapse;font-size:calc(var(--fs)*.82);margin:6px 0 10px}
 .flash table th,.flash table td{border:1px solid var(--line);padding:6px 7px;text-align:left;line-height:1.55;vertical-align:top}
 .flash table th{background:var(--bg);font-weight:600;color:var(--ink2)}
 .klabel{font-size:12px;color:var(--ink3);margin:10px 0 3px;letter-spacing:.3px}
-.kbox{background:var(--bg);border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.72;word-break:break-word}
+.kbox{background:var(--bg);border-radius:10px;padding:9px 11px;font-size:calc(var(--fs)*.85);line-height:1.72;word-break:break-word}
 .kbox.mn{color:var(--accent)}
 
 .sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px}
@@ -250,7 +250,7 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
 <div id="splash">
   <div class="sp">
     <div class="sp-mark">初中小四门</div>
-    <div class="sp-title">初中小四门刷题<em id="spVer">v11</em></div>
+    <div class="sp-title">初中小四门刷题<em id="spVer">v12</em></div>
     <div class="sp-sub">地理 · 历史 · 生物 · 道法</div>
     <div class="sp-bar"><i id="spBar"></i></div>
     <div class="sp-pct"><span id="spPct">0</span>%</div>
@@ -448,6 +448,7 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
       <div class="row" id="mTheme"></div>
       <div class="sec">字号</div>
       <div class="row" id="mSize"></div>
+          <div id="mSizeDemo"></div>
       <div class="sec">每日目标</div>
       <div class="row" id="mGoal"></div>
       <div class="actions">
@@ -522,9 +523,9 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
   requestAnimationFrame(function () {
     requestAnimationFrame(function () {
       window.SPLASH.set(18);
-      load('js/data.js?v=11', function () {
+      load('js/data.js?v=12', function () {
         window.SPLASH.set(58);
-        load('app.js?v=11');
+        load('app.js?v=12');
       });
     });
   });
