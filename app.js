@@ -7,8 +7,8 @@
   var SUBJ = {}; SUBS.forEach(function (s) { SUBJ[s.k] = s; });
   var byId = {}; QS.forEach(function (q) { q._u = UNITS[q.u]; byId[q.i] = q; });
   var DAY = 86400000;
-  var APP_VER = 'v8';
-  var APP_TIME = '2026-12-05 00:39:32';
+  var APP_VER = 'v9';
+  var APP_TIME = '2026-12-05 00:51:08';
   var CACHE_NAME = 'xsm-' + APP_VER;
   var KEY = 'xsm.v1';
   var GRADE_CN = { 7: '七', 8: '八', 9: '九' };
@@ -1020,7 +1020,7 @@
       '<div style="margin-top:8px;line-height:1.7">' + esc(QB.credit || '') + '</div>' +
       '<div style="margin-top:6px">数据只存在这台手机的浏览器里，换设备或清理 Safari 数据前请先导出进度。</div>' +
       '<div style="margin-top:8px">当前版本 ' + APP_VER + '　·　' + APP_TIME + ' 更新</div>' +
-      '<div style="margin-top:4px">缓存 ' + CACHE_NAME + '　·　整理人　冯茂茂</div>';
+      '<div style="margin-top:4px">缓存 ' + CACHE_NAME + '　·　整理人　天津市第二十一中学　冯茂茂</div>';
   }
 
   /* ---------------- 导入导出 ---------------- */
@@ -1197,6 +1197,8 @@
   function boot() {
     if (booted) return;
     booted = true;
+    var SP = window.SPLASH;
+    if (SP) SP.set(70);
     applyTheme();
     bind();
     renderFilters();
@@ -1204,6 +1206,7 @@
     renderExam();
     renderWrong();
     renderMe();
+    if (SP) SP.set(92);
     TIME.last = Date.now();
     // 预填上次范围
     var s = ST.set;
@@ -1223,6 +1226,7 @@
         location.reload();
       });
     }
+    if (SP) SP.done();
   }
   document.addEventListener('DOMContentLoaded', boot);
   if (document.readyState !== 'loading') boot();

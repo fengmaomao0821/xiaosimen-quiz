@@ -99,7 +99,12 @@ def main():
         add_file(os.path.join(BANK, sub["file"]), sub["k"])
 
     # 外部真题（会考/中考），已由 tools/import_extra.py 整理成同一格式
-    EXTRA = [("geo", "扩展题库-地理-会考真题.json"), ("his", "扩展题库-历史-真题.json")]
+    EXTRA = [("geo", "扩展题库-地理-会考真题.json"), ("his", "扩展题库-历史-真题.json"),
+             # 早期自制题库，已由 tools/import_workbuddy.py 筛重+打乱选项
+             ("geo", "扩展题库-WorkBuddy-地理.json"),
+             ("his", "扩展题库-WorkBuddy-历史.json"),
+             ("bio", "扩展题库-WorkBuddy-生物.json"),
+             ("pol", "扩展题库-WorkBuddy-道法.json")]
     extra_n = {}
     for key, name in EXTRA:
         p = os.path.join(BANK, name)
@@ -137,13 +142,13 @@ def main():
 
     payload = {
         "v": 1,
-        "updated": "2026-12-04",
+        "updated": "2026-12-05",
         "subjects": [{"k": s["k"], "n": s["n"], "abbr": s["abbr"], "license": s["license"]} for s in SUBJECTS],
         "kps": kps,
         "units": units,
         "qs": qs,
         "tpl": tpl,
-        "credit": "题库数据：margrop/wrong-notebook 共享题库（上游 cn-math-taxonomy，CC-BY-NC-4.0）；真题补充：jimmyhk0918-design 地理会考卷、zwbyln 中考真题汇编；答题模板：万唯《答题模板·速记活用》OCR 整理，仅供个人学习。",
+        "credit": "题库数据：margrop/wrong-notebook 共享题库（上游 cn-math-taxonomy，CC-BY-NC-4.0）；真题补充：jimmyhk0918-design 地理会考卷、zwbyln 中考真题汇编；自制补充：早期练习题库 626 道（已筛重、选项乱序）；答题模板：万唯《答题模板·速记活用》OCR 整理，仅供个人学习。",
     }
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

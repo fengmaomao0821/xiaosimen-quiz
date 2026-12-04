@@ -196,9 +196,47 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
 .sheetbox.on{transform:translateY(0)}
 
 .empty{text-align:center;color:var(--ink3);font-size:13px;padding:22px 0}
+
+/* 启动封面 */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 80% at 50% 0%,#3C7391 0%,#2E5A6B 46%,#223F4C 100%);
+  color:#fff;transition:opacity .5s ease,visibility .5s ease}
+#splash.done{opacity:0;visibility:hidden}
+#splash .sp{width:min(84vw,340px);text-align:center;transform:translateY(-4vh)}
+#splash .sp-mark{font-size:12px;letter-spacing:.42em;opacity:.72;margin-bottom:14px}
+#splash .sp-title{font-size:23px;font-weight:600;letter-spacing:.04em;line-height:1.35}
+#splash .sp-title em{font-style:normal;font-size:15px;font-weight:500;opacity:.8;margin-left:6px;
+  border:1px solid rgba(255,255,255,.34);border-radius:6px;padding:2px 7px;vertical-align:2px}
+#splash .sp-sub{margin-top:9px;font-size:12.5px;letter-spacing:.16em;opacity:.66}
+#splash .sp-bar{margin:26px auto 0;height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+#splash .sp-bar i{display:block;height:100%;width:0;border-radius:4px;
+  background:linear-gradient(90deg,#E8C57A,#F3E2B8);transition:width .18s linear}
+#splash .sp-pct{margin-top:9px;font-size:11.5px;letter-spacing:.12em;opacity:.62;font-variant-numeric:tabular-nums}
+#splash .sp-by{margin-top:34px;font-size:12.5px;letter-spacing:.06em;opacity:.8;line-height:1.9}
+#splash .sp-tip{margin-top:7px;font-size:11px;opacity:.46;letter-spacing:.05em}
+
+@media (max-height:560px){
+  #splash .sp-tip{display:none}
+  #splash .sp-by{margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  #splash .sp-bar i{transition:none}
+}
 </style>
 </head>
 <body>
+
+<div id="splash">
+  <div class="sp">
+    <div class="sp-mark">初中小四门</div>
+    <div class="sp-title">初中小四门刷题<em id="spVer">v9</em></div>
+    <div class="sp-sub">地理 · 历史 · 生物 · 道法</div>
+    <div class="sp-bar"><i id="spBar"></i></div>
+    <div class="sp-pct"><span id="spPct">0</span>%</div>
+    <div class="sp-by">整理人　天津市第二十一中学　冯茂茂</div>
+    <div class="sp-tip">首次打开稍慢，之后可离线使用</div>
+  </div>
+</div>
 
 <header>
   <div class="ttl" id="hTitle">小四门刷题</div>
@@ -410,7 +448,58 @@ html[data-theme="dark"] .favpill.on{color:#1B2024}
 <div class="sheetbox" id="sheetBox"></div>
 <input type="file" id="fileImport" accept=".json,application/json" class="hide">
 
-<script src="js/data.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script>
+/* 启动封面：先把封面画出来，再顺序加载题库与应用，让进度条走完才进主页 */
+(function () {
+  var t0 = Date.now(), cur = 0, target = 6;
+  var bar = document.getElementById('spBar'), pct = document.getElementById('spPct'), box = document.getElementById('splash');
+  function paint() {
+    bar.style.width = cur.toFixed(1) + '%';
+    pct.textContent = Math.round(cur);
+  }
+  function tick() {
+    cur += (target - cur) * 0.14 + 0.25;
+    if (cur > target) cur = target;
+    paint();
+    if (cur < 99.6) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  window.SPLASH = {
+    set: function (p) { if (p > target) target = p; },
+    done: function () {
+      target = 100;
+      var wait = Math.max(0, 620 - (Date.now() - t0));
+      setTimeout(function () {
+        cur = 100; paint();
+        setTimeout(function () { box.className = 'done'; }, 240);
+      }, wait);
+    }
+  };
+
+  function load(src, cb) {
+    var s = document.createElement('script');
+    s.src = src; s.async = false;
+    if (cb) s.onload = cb;
+    document.body.appendChild(s);
+  }
+
+  // 等封面真正绘制一帧后再拉数据，避免白屏
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      window.SPLASH.set(18);
+      load('js/data.js?v=9', function () {
+        window.SPLASH.set(58);
+        load('app.js?v=9');
+      });
+    });
+  });
+
+  // 兜底：10 秒还没进主页就把进度压到 90%，别让人以为卡死
+  setTimeout(function () {
+    if (!/done/.test(box.className)) window.SPLASH.set(90);
+  }, 10000);
+})();
+</script>
 </body>
 </html>
