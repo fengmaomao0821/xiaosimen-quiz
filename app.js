@@ -8,8 +8,8 @@
   var byId = {}; QS.forEach(function (q) { q._u = UNITS[q.u]; byId[q.i] = q; });
   var BY_U = {}; QS.forEach(function (q) { (BY_U[q.u] = BY_U[q.u] || []).push(q); });
   var DAY = 86400000;
-  var APP_VER = 'v10';
-  var APP_TIME = '2026-12-05 01:05:36';
+  var APP_VER = 'v11';
+  var APP_TIME = '2026-12-05 01:33:19';
   var CACHE_NAME = 'xsm-' + APP_VER;
   var KEY = 'xsm.v1';
   var GRADE_CN = { 7: '七', 8: '八', 9: '九' };
@@ -348,6 +348,9 @@
     if (!q) return;
     $('#qBar').style.width = ((Q.i + 1) / Q.ids.length * 100) + '%';
     $('#qIdx').textContent = Q.ids.length === 1 ? '单题练习' : (Q.i + 1) + ' / ' + Q.ids.length;
+    var multi = Q.ids.length > 1;
+    $('#qIdx').classList.toggle('idxTap', multi);
+    if ($('#btnJumpQ')) $('#btnJumpQ').classList.toggle('hide', !multi);
     $('#qSubj').innerHTML = '<span style="color:' + subjColor(q._u.s) + '">' + esc(subjName(q._u.s)) + '</span> · ' + esc(q._u.n);
     paintFav(); paintFlag();
     $('#qStem').textContent = q.t;
@@ -759,6 +762,7 @@
     var c = R.cards[R.i];
     var rc = ST.rc[c.id] || { ok: 0, no: 0 };
     if (ok) rc.ok++; else rc.no++;
+    rc.lastOk = ok ? 1 : 0;
     rc.last = Date.now();
     ST.rc[c.id] = rc;
     save();
@@ -904,6 +908,119 @@
     });
   }
   function closeSheet() { $('#sheetBox').classList.remove('on'); $('#mask').classList.remove('on'); }
+
+  /* 通用题号跳转面板：刷题与背诵共用，每段 10 个 */
+  var JUMP_PER = 10;
+  function openJump(cfg) {
+    var total = cfg.total, per = JUMP_PER;
+    var segs = Math.max(1, Math.ceil(total / per));
+    var curSeg = Math.min(segs - 1, Math.floor(cfg.cur / per));
+    var html = '<div class="jbar"><h3>' + esc(cfg.title) + '</h3>' +
+      '<button class="mini" id="jClose" style="margin-left:auto">关闭</button></div>' +
+      '<div class="jstat">' + esc(cfg.stat || '') + '</div>';
+    if (total > per) {
+      html += '<div class="jrow"><button class="jseg" id="jPrevSeg" aria-label="上一段">‹</button><div class="jsegs" id="jSegs">';
+      for (var s = 0; s < segs; s++) {
+        var a = s * per + 1, b = Math.min(total, (s + 1) * per);
+        html += '<button class="jseg' + (s === curSeg ? ' on' : '') + '" data-seg="' + s + '">' + a + '-' + b + '</button>';
+      }
+      html += '</div><button class="jseg" id="jNextSeg" aria-label="下一段">›</button></div>';
+    }
+    html += '<div class="jgrid" id="jGrid"></div>';
+    $('#sheetBox').innerHTML = html;
+    $('#sheetBox').classList.add('on');
+    $('#mask').classList.add('on');
+    $('#jClose').onclick = closeSheet;
+
+    var shownSeg = curSeg;
+    function paint(seg) {
+      shownSeg = seg;
+      var a0 = seg * per, b0 = Math.min(total, a0 + per), h = '';
+      for (var i = a0; i < b0; i++) {
+        var st = cfg.status ? (cfg.status(i) || '') : '';
+        h += '<b data-i="' + i + '" class="' + st + (i === cfg.cur ? ' cur' : '') + '">' + (i + 1) +
+          (cfg.flag && cfg.flag(i) ? '<i></i>' : '') + '</b>';
+      }
+      $('#jGrid').innerHTML = h;
+      $('#jGrid').querySelectorAll('b').forEach(function (b) {
+        b.onclick = function () { closeSheet(); cfg.onPick(+b.dataset.i); };
+      });
+      document.querySelectorAll('#jSegs .jseg').forEach(function (x) {
+        x.classList.toggle('on', +x.dataset.seg === seg);
+      });
+    }
+    paint(curSeg);
+    document.querySelectorAll('#jSegs .jseg').forEach(function (x) {
+      if (x.dataset.seg === undefined) return;
+      x.onclick = function () { paint(+x.dataset.seg); };
+    });
+    var shownSeg2 = null;
+    function goSeg(d) {
+      var s = Math.max(0, Math.min(segs - 1, shownSeg + d));
+      paint(s);
+    }
+    if ($('#jPrevSeg')) $('#jPrevSeg').onclick = function () { goSeg(-1); };
+    if ($('#jNextSeg')) $('#jNextSeg').onclick = function () { goSeg(1); };
+    var onSeg = document.querySelector('#jSegs .jseg.on');
+    if (onSeg && onSeg.scrollIntoView) {
+      try { onSeg.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { onSeg.scrollIntoView(); }
+    }
+  }
+
+  function qStatus(i) {
+    var id = Q.ids[i], q = byId[id];
+    if (Q.ans[id] === undefined) return 'blank';
+    return (q && Q.ans[id] === q.a) ? 'ok' : 'bad';
+  }
+
+  function openQuizJump() {
+    if (!Q.ids.length) return;
+    var ans = 0, right = 0;
+    Q.ids.forEach(function (id) {
+      if (Q.ans[id] !== undefined) { ans++; if (byId[id] && Q.ans[id] === byId[id].a) right++; }
+    });
+    openJump({
+      title: '题号 · 共 ' + Q.ids.length + ' 题',
+      stat: '已做 ' + ans + ' · 对 ' + right + ' · 错 ' + (ans - right) + '　点数字直接跳过去',
+      total: Q.ids.length, cur: Q.i,
+      status: qStatus,
+      flag: function (i) { return !!ST.flag[Q.ids[i]]; },
+      onPick: function (i) { Q.i = i; renderQ(); }
+    });
+  }
+
+  function rStatus(i) {
+    var c = R.cards[i]; if (!c) return '';
+    var rc = ST.rc[c.id];
+    if (!rc) return 'blank';
+    if (rc.lastOk === 1) return 'ok';
+    if (rc.lastOk === 0) return 'bad';
+    return 'blank';
+  }
+
+  function openReciteJump() {
+    if (!R.cards.length) return;
+    var ok = 0, bad = 0;
+    R.cards.forEach(function (c, i) { var s = rStatus(i); if (s === 'ok') ok++; else if (s === 'bad') bad++; });
+    openJump({
+      title: '卡片 · 共 ' + R.cards.length + ' 张',
+      stat: '会了 ' + ok + ' · 没记住 ' + bad + ' · 没看过 ' + (R.cards.length - ok - bad) + '　点数字直接翻过去',
+      total: R.cards.length, cur: R.i,
+      status: rStatus,
+      onPick: function (i) { gotoCard(i); }
+    });
+  }
+
+  function gotoCard(i) {
+    if (!R.cards.length) return;
+    R.i = Math.max(0, Math.min(i, R.cards.length - 1));
+    R.shown = false; R.open = {};
+    ST.set.rPos[rKey()] = R.cards[R.i].id;
+    save();
+    if ($('#reciteArea').classList.contains('hide')) $('#reciteArea').classList.remove('hide');
+    renderFlash();
+    if (R.i > 0) toast('第 ' + (R.i + 1) + ' / ' + R.cards.length + ' 张');
+  }
 
   function submitExam(auto) {
     if (!E) return;
@@ -1240,6 +1357,15 @@
     $('#eSubmit').onclick = function () { submitExam(false); };
     $('#btnSheet').onclick = openSheet;
     $('#mask').onclick = closeSheet;
+    $('#qIdx').onclick = openQuizJump;
+    if ($('#btnJumpQ')) $('#btnJumpQ').onclick = openQuizJump;
+    if ($('#btnReciteJump')) $('#btnReciteJump').onclick = openReciteJump;
+    if ($('#btnRecitePrev')) $('#btnRecitePrev').onclick = function () {
+      if (!R.cards.length) { toast('先在上面选好范围，点“开始背诵”'); return; }
+      if (R.i <= 0) { toast('已经是第一张了'); return; }
+      gotoCard(R.i - 1);
+    };
+    $('#qIdx').style.cursor = 'pointer';
 
     $('#btnExport').onclick = exportData;
     $('#btnImport').onclick = function () { $('#fileImport').click(); };
