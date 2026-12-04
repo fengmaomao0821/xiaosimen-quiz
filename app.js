@@ -529,7 +529,7 @@
   }
 
   /* ---------------- 背诵 ---------------- */
-  var R = { cards: [], i: 0, shown: false, title: '' };
+  var R = { cards: [], i: 0, shown: false, title: '', open: {} };
 
   function tplBook(t) { return GRADE_CN[t.g] + t.h; }
 
@@ -614,6 +614,7 @@
     var at = last ? R.cards.map(function (c) { return c.id; }).indexOf(last) : -1;
     R.i = at > 0 ? at : 0;
     R.shown = false;
+    R.open = {};
     TIME.sec = 0; TIME.paused = false; touch();
     $('#reciteArea').classList.remove('hide');
     showView('recite', 'recite');
@@ -646,15 +647,24 @@
         '<span class="timer" data-sess style="margin-left:auto;font-size:12px">00:00</span>' +
         '</div>' +
         '<div class="fq">' + esc(KPS[c.pid]) + '</div>' +
-        '<div class="tiny" style="margin-top:6px">' + esc(qs[0]._u.n) + ' · 本节 ' + qs.length + ' 道题，边看边默念答案</div>';
-      if (R.shown) head += kpAnswer(c);
+        '<div class="tiny" style="margin-top:6px">' + esc(qs[0]._u.n) + ' · 本节 ' + qs.length + ' 道题，先自己想，再点「显示答案」</div>';
+      head += kpAnswer(c);
     }
     box.innerHTML = head;
+    box.querySelectorAll('[data-qa]').forEach(function (b) {
+      b.onclick = function () {
+        var cc = R.cards[R.i], i = +b.dataset.qa, qq = cc.qs[i];
+        R.open[i] = 1;
+        var ans = el('div', 'a', '<span class="lb">答</span>' + esc(qq.o[qq.a]));
+        b.parentNode.parentNode.replaceChild(ans, b.parentNode);
+      };
+    });
 
-    act.innerHTML = R.shown
+    var isKp = c.kind === 'kp';
+    act.innerHTML = (isKp || R.shown)
       ? '<button class="btn soft" id="rNo">没记住</button><button class="btn" id="rOk">记住了</button>'
       : '<button class="btn" id="rShow">看答案</button>';
-    if (R.shown) {
+    if (isKp || R.shown) {
       $('#rNo').onclick = function () { markCard(false); };
       $('#rOk').onclick = function () { markCard(true); };
     } else {
@@ -682,11 +692,14 @@
 
   function kpAnswer(c) {
     var h = '<div class="ans">';
-    c.qs.forEach(function (q) {
-      h += '<div class="qa">' +
-        '<div class="q"><span class="lb">问</span>' + esc(q.t) + '</div>' +
-        '<div class="a"><span class="lb">答</span>' + esc(q.o[q.a]) + '</div>' +
-        '</div>';
+    c.qs.forEach(function (q, i) {
+      h += '<div class="qa"><div class="q"><span class="lb">问</span>' + esc(q.t) + '</div>';
+      if (R.open[i]) {
+        h += '<div class="a"><span class="lb">答</span>' + esc(q.o[q.a]) + '</div>';
+      } else {
+        h += '<div style="margin-top:9px"><button class="ansbtn" data-qa="' + i + '">显示答案</button></div>';
+      }
+      h += '</div>';
     });
     return h + '</div>';
   }
@@ -698,7 +711,7 @@
     rc.last = Date.now();
     ST.rc[c.id] = rc;
     save();
-    R.i++; R.shown = false;
+    R.i++; R.shown = false; R.open = {};
     ST.set.rPos[rKey()] = R.i < R.cards.length ? R.cards[R.i].id : '';
     save();
     if (R.i >= R.cards.length) {
