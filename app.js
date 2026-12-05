@@ -8,8 +8,8 @@
   var byId = {}; QS.forEach(function (q) { q._u = UNITS[q.u]; byId[q.i] = q; });
   var BY_U = {}; QS.forEach(function (q) { (BY_U[q.u] = BY_U[q.u] || []).push(q); });
   var DAY = 86400000;
-  var APP_VER = 'v12';
-  var APP_TIME = '2026-12-05 01:44:26';
+  var APP_VER = 'v13';
+  var APP_TIME = '2026-12-05 09:08:53';
   var CACHE_NAME = 'xsm-' + APP_VER;
   var KEY = 'xsm.v1';
   var GRADE_CN = { 7: '七', 8: '八', 9: '九' };
@@ -22,7 +22,7 @@
       subj: '', book: '', unit: 0, mode: 'seq', pos: {},
       rKind: 'tpl', rSubj: '', rBook: '', rOnly: 0, rPos: {},
       eSubj: '', eBook: '', ePreset: 'q20',
-      wSubj: '', wTab: 'wrong', fSubj: '', rq: {}
+      wSubj: '', wTab: 'wrong', wState: 'all', fSubj: '', rq: {}
     }
   };
   var ST = JSON.parse(JSON.stringify(DEF));
@@ -480,17 +480,36 @@
   }
 
   /* ---------------- 错题本 · 收藏夹 ---------------- */
-  function wrongItems(dueOnly, subj) {
+  /* 错题列表：不再自动剔除「已攻克」，只有在错题本里点「移出」才会消失
+     page: 'all' 全部（含已攻克）| 'due' 待复习（未攻克）| 'fixed' 已攻克 */
+  function wrongItems(dueOnly, subj, page) {
     var out = [], now = Date.now();
+    page = page || 'all';
     QS.forEach(function (q) {
       var r = ST.rec[q.i];
-      if (!r || !r.w || r.st >= 2) return;
+      if (!r || !r.w) return;
       if (subj && q._u.s !== subj) return;
+      var fixed = r.st >= 2;
+      if (dueOnly && fixed) return;
+      if (page === 'fixed' && !fixed) return;
+      if (page === 'due' && fixed) return;
       if (dueOnly && (r.due || 0) > now) return;
-      out.push({ q: q, r: r });
+      out.push({ q: q, r: r, fixed: fixed });
     });
-    out.sort(function (a, b) { return (a.r.due || 0) - (b.r.due || 0); });
+    out.sort(function (a, b) {
+      if (a.fixed !== b.fixed) return a.fixed ? 1 : -1;   // 已攻克的沉到后面
+      return (a.r.due || 0) - (b.r.due || 0);
+    });
     return out;
+  }
+
+  // 手工移出错题本：只清掉「错题」标记，答题记录留着；以后再答错会自动回来
+  function removeWrong(id) {
+    var r = ST.rec[id];
+    if (r) { r.w = 0; r.st = 0; r.due = 0; }
+    save();
+    renderWrong();
+    toast('已移出错题本');
   }
 
   var W = { show: 40 }, F = { show: 40 };
@@ -514,34 +533,64 @@
     $('#favPanel').classList.toggle('hide', s.wTab !== 'fav');
     if (s.wTab === 'fav') { renderFav(); return; }
 
-    var all = wrongItems(false, ST.set.wSubj);
-    var due = wrongItems(true, ST.set.wSubj);
-    var fixed = QS.filter(function (q) { var r = ST.rec[q.i]; return r && r.w && r.st >= 2; }).length;
+    var all = wrongItems(false, s.wSubj, 'all');
+    var due = wrongItems(true, s.wSubj, 'all');
+    var fixed = all.filter(function (x) { return x.fixed; }).length;
     $('#wTotal').textContent = all.length;
     $('#wDue').textContent = due.length;
     $('#wFixed').textContent = fixed;
+
+    var st = s.wState || 'all';
+    chipRow($('#wState'), [{ v: 'all', t: '全部' }, { v: 'due', t: '待复习' }, { v: 'fixed', t: '已攻克' }], st,
+      function (v) { s.wState = v; W.show = 40; save(); renderWrong(); });
 
     var items = [{ v: '', t: '全部' }].concat(SUBS.map(function (x) { return { v: x.k, t: x.n }; }));
     chipRow($('#wFilter'), items, ST.set.wSubj, function (v) { ST.set.wSubj = v; W.show = 40; save(); renderWrong(); });
 
     var list = $('#wList'); list.innerHTML = '';
     if (!all.length) { list.innerHTML = '<div class="empty">还没有错题，去刷题吧</div>'; return; }
-    var shown = Math.min(all.length, W.show);
-    all.slice(0, shown).forEach(function (x, idx) {
+    var view = wrongItems(false, s.wSubj, st);
+    if (!view.length) {
+      list.innerHTML = '<div class="empty">' + (st === 'fixed' ? '还没有已攻克的题，连对两次会标成已攻克' : '没有待复习的错题，都攻克了') + '</div>';
+      return;
+    }
+    var shown = Math.min(view.length, W.show);
+    view.slice(0, shown).forEach(function (x, idx) {
       var it = el('div', 'item');
-      var overdue = (x.r.due || 0) <= Date.now();
+      var overdue = !x.fixed && (x.r.due || 0) <= Date.now();
       it.innerHTML = '<div class="no">' + (idx + 1) + '</div>' +
         '<div class="txt">' + esc(x.q.t.slice(0, 46) + (x.q.t.length > 46 ? '…' : '')) +
         '<div class="tiny" style="margin-top:3px;color:' + (overdue ? 'var(--accent)' : 'var(--ink3)') + '">' +
         esc(subjName(x.q._u.s)) + ' · ' + esc(x.q._u.n.slice(0, 12)) + ' · 错 ' + x.r.w + ' 次' + (overdue ? ' · 该复习了' : '') +
-        '</div></div><div class="go">做 ›</div>';
+        '</div></div>' +
+        '<div class="ops">' +
+        (x.fixed ? '<span class="ok-tag">已攻克</span>' : '') +
+        '<button class="mini rd">重做</button><button class="mini del">移出</button></div>';
+      var delBtn = it.querySelector('.del');
+      delBtn.onclick = function (ev) {
+        ev.stopPropagation();
+        if (!delBtn.getAttribute('data-confirm')) {
+          delBtn.setAttribute('data-confirm', '1');
+          delBtn.textContent = '再点确认';
+          delBtn.classList.add('warn');
+          setTimeout(function () {
+            if (delBtn.getAttribute('data-confirm') && delBtn.parentNode) {
+              delBtn.removeAttribute('data-confirm');
+              delBtn.textContent = '移出';
+              delBtn.classList.remove('warn');
+            }
+          }, 3000);
+          return;
+        }
+        removeWrong(x.q.i);
+      };
       it.onclick = function () { startSession([x.q.i], '错题重做', 0, true); };
       list.appendChild(it);
     });
-    if (all.length > shown) {
+    if (view.length > shown) {
       list.insertAdjacentHTML('beforeend',
-        '<div style="margin-top:12px"><button class="btn soft" id="wMore">还有 ' + (all.length - shown) + ' 条，加载更多</button>' +
-        '<div class="tiny" style="text-align:center;margin-top:6px">共 ' + all.length + ' 条，已显示 ' + shown + ' 条</div></div>');
+        '<div style="margin-top:12px"><button class="btn soft" id="wMore">还有 ' + (view.length - shown) + ' 条，加载更多</button>' +
+        '<div class="tiny" style="text-align:center;margin-top:6px">共 ' + view.length + ' 条，已显示 ' + shown + ' 条</div></div>');
       $('#wMore').onclick = function () { W.show += 40; renderWrong(); };
     }
   }
